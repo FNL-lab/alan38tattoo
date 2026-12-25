@@ -136,7 +136,7 @@ Maggiorenne: ${st.eta||'da dire'}`}
 // an appointment is confirmed only once the deposit is in: at once with PayPal or card, when Alan sees the money with a bank transfer
 const confirmed=()=>st.paid&&(st.pay!=='bonifico'||st.arr);
 const steps=n=>`<ol class="steps">${['Nuova','In attesa','Da pagare','Confermata'].map((x,i)=>`<li class="${i===n?'on':''}">${x}</li>`).join('')}</ol>`;
-const card=()=>{const g=st.giorni[st.prop],ok=confirmed(),t=g.t==='Indifferente'?'L’orario lo decidi con Alan':esc(g.t)+', orario preciso da Alan';return `<div class="done ${ok?'':'held'}"><span>${ok?'Appuntamento confermato':'Data riservata, in attesa dell’anticipo'}</span><span class="d">${esc(long(g.d))}</span><span>${t}</span>${ok?'<span>Via Galileo Galilei 81, Mammola (RC)</span>':''}</div>`};
+const card=()=>{const g=st.giorni[st.prop],ok=confirmed(),t=g.t==='Indifferente'?'L’orario lo decidi con Alan':esc(g.t)+', orario preciso da Alan';return `<div class="done ${ok?'':'held'}"><span>${ok?'Appuntamento confermato':st.paid?'Data riservata, in attesa del bonifico':'Data riservata per 48 ore, in attesa dell’anticipo'}</span><span class="d">${esc(long(g.d))}</span><span>${t}</span>${ok?'<span>Via Galileo Galilei 81, Mammola (RC)</span>':''}</div>`};
 const waLink=()=>`https://wa.me/${WA}?text=${encodeURIComponent(text())}`;
 
 const S={
@@ -190,12 +190,12 @@ chat:()=>{const g=st.giorni[st.prop],n=esc(st.nome.trim()),c=st.chat,ask='<div c
 let h=(c?'':`<h1>La richiesta è pronta, ${n}</h1><p>Si apre WhatsApp con il messaggio già scritto: ${WA?'':'scegli Alan tra i contatti e '}premi invia.${files.length?' Poi aggiungi le foto nella chat, perché non si allegano da sole.':''}</p>`)+`${steps(c<2?0:c===3?(confirmed()?3:2):1)}<div class="chat">${c?`<small>Non l’hai ancora inviato? <a href="${esc(waLink())}" target="_blank" rel="noopener">Riapri WhatsApp</a></small>`:''}<div class="msg me ${c?'cut':''}">${esc(text())}</div>`;
 if(c>=2){h+='<small>Da qui è un esempio: la risposta di Alan è simulata</small>';st.giorni.slice(0,st.prop+1).forEach((x,i)=>{h+=(i?ask:'')+`<div class="msg">${i?'Allora ti propongo':`Ciao ${n}! Mi piace l’idea. Ti propongo`} ${esc(when(x))}. Ti va bene?</div>`});
 if(c===4)h+=ask+`<div class="msg">Certo ${n}, scegli pure altri giorni e rimandameli.</div>`;}
-if(c===3)h+=`<div class="msg me">Perfetto, va bene per me!</div></div>${card()}${confirmed()?'':'<p class="dim">L’appuntamento sarà confermato quando arriva l’anticipo.</p>'}`;
+if(c===3)h+=`<div class="msg me">Perfetto, va bene per me!</div></div>${card()}${confirmed()?'':st.paid?'<p class="dim">Il limite di 48 ore è fermo mentre il bonifico arriva.</p>':`<div class="chat"><small>Dopo 24 ore, se non hai ancora pagato</small><div class="msg">Ciao ${n}, la data di ${esc(long(g.d))} è riservata per te ancora 24 ore. Se vuoi tenerla, paga l’anticipo entro domani.</div></div>`}`;
 else h+='</div>';
 return h},
 
 anticipo:()=>{const g=st.giorni[st.prop];return `${steps(2)}<h1>Paga l’anticipo</h1>
-<p>La data è riservata per te. L’appuntamento è confermato solo quando arriva l’anticipo.</p>
+<p>La data è riservata per te per 48 ore, poi torna libera. L’appuntamento è confermato quando arriva l’anticipo.</p>
 <div class="msg"><b>${esc(when(g))}</b>
 ${esc(st.zona)}, circa ${st.cm} cm</div>
 <dl><div><dt>Importo dell’anticipo</dt><dd>Lo decide Alan</dd></div></dl>
@@ -205,7 +205,7 @@ ${st.pay==='bonifico'?`<dl><div><dt>Intestatario e IBAN</dt><dd>Li inserirà Ala
 <small>Pagamento simulato. Non ti chiediamo dati di carta o di conto e non viene addebitato nulla.</small>`},
 
 pagato:()=>{const b=st.pay==='bonifico',ok=confirmed(),n=esc(st.nome.trim());return `${steps(ok?3:2)}<h1>${ok?'Appuntamento confermato':'Bonifico segnalato'}</h1>
-<p>${ok?`Grazie ${n}, l’anticipo è arrivato. Ci vediamo in studio.`:'Non è ancora confermato: lo sarà quando Alan vede il bonifico sul conto.'}</p>
+<p>${ok?`Grazie ${n}, l’anticipo è arrivato. Ci vediamo in studio.`:'La data resta tua: il limite di 48 ore si ferma mentre il bonifico arriva. Alan conferma quando lo vede sul conto.'}</p>
 ${card()}
 <dl><div><dt>Anticipo</dt><dd>${!ok?'In attesa del bonifico':b?'Bonifico arrivato':'Pagato con '+(st.pay==='paypal'?'PayPal':'carta di credito')}</dd></div></dl>
 <small>Pagamento simulato: nessun importo è stato addebitato.</small>`},
