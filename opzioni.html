@@ -35,6 +35,7 @@ h3{font-size:16px;font-weight:600;margin:4px 0 0}
 .opt>div{background:var(--up);border:2px solid var(--line);border-radius:4px;padding:12px}.opt .best{border-color:var(--skin)}
 .opt .n{display:block;font-size:32px;margin:4px 0}.opt em{display:block;margin-top:8px;font-style:normal;font-weight:500;color:var(--skin)}
 .items{border-top:1px solid var(--line)}.items>div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.items p{grid-column:1/-1;color:var(--dim);font-size:15px}.items span{color:var(--skin);font-weight:600}
+table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}th,td{text-align:left;vertical-align:top;padding:8px 0;border-bottom:1px solid var(--line)}th{font-weight:600;padding-right:12px}th:first-child{width:32%}td{color:var(--dim)}thead th{color:var(--skin)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:15px;line-height:1.35}
 dt{font-weight:600}dd{color:var(--dim)}
 @media(min-width:900px){body{display:grid;grid-template-columns:1fr 560px}#side{display:block;height:100vh;position:sticky;top:0;width:100%;object-fit:cover;object-position:50% 20%}#app{width:100%;border-left:1px solid var(--line)}}
@@ -64,11 +65,14 @@ dt{font-weight:600}dd{color:var(--dim)}
 </section>
 <section>
 <h2>Extra, +€4 al mese ciascuno</h2>
-<ul>
-<li><b>Promemoria WhatsApp:</b> costo dei messaggi a carico dello studio.</li>
-<li><b>Porta un amico con QR code:</b> regalo per entrambi, a scelta e a carico dello studio.</li>
-<li><b>Consenso digitale</b> firmato prima di arrivare. Si attiva dopo aver definito la gestione dei dati.</li>
-</ul>
+<table>
+<thead><tr><th>Extra</th><th>A cosa serve</th></tr></thead>
+<tbody>
+<tr><th>Promemoria WhatsApp</th><td>Ricorda l'appuntamento al cliente direttamente su WhatsApp.</td></tr>
+<tr><th>Porta un amico</th><td>QR code in studio per invitare un amico. Quando prenota, regalo per entrambi scelto dallo studio.</td></tr>
+<tr><th>Consenso digitale</th><td>Il cliente firma il modulo dal telefono prima di arrivare. Si attiva dopo aver definito la gestione dei dati.</td></tr>
+</tbody>
+</table>
 <p>Si pagano ogni mese, anche con Base annuale. <b>Completo li comprende tutti,</b> con €4 al mese in meno.</p>
 </section>
 <section>
