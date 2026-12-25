@@ -33,6 +33,8 @@ footer{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--
 fieldset{border:0;padding:0;margin:0}legend,label.l{font-weight:600;padding:0;margin-bottom:6px;display:block}
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{flex:1 0 auto}
 [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+a.go{display:block;text-align:center;text-decoration:none;font-weight:600;border-radius:4px;padding:12px}
+small a{color:var(--ink);display:inline-block;padding:4px 0}
 /* home */
 .hero{position:relative;background:#000}
 .hero video,.hero img{width:100%;height:auto;aspect-ratio:16/9;display:block}
@@ -96,6 +98,9 @@ dt{color:var(--dim);font-size:14px}dd{margin:0;grid-column:1;overflow-wrap:anywh
 const $=q=>document.querySelector(q),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const WORKS=[['samurai','Samurai con fiori rossi'],['leone','Manica con leone'],['joker','Joker con carta'],['ritratto','Ritratto'],['catrina','Catrina con rosario'],['guerriera','Guerriera'],['cena','Ultima cena'],['passamontagna','Passamontagna'],['clown','Volto clown']];
+// WhatsApp number that receives requests: digits only with country code. Matteo's for the trial, to be swapped for Alan's.
+// Empty = the client picks the contact in WhatsApp.
+const WA='393791962439';
 const STEPS=['idea','zona','date','riepilogo'];
 const PAIRS=[['Braccio',[54,92,44,146],20],['Avambraccio',[42,160,33,208],16],['Mano',[30,224,28,232],14],['Coscia',[82,224,80,288],27],['Polpaccio',[79,308,78,364],20],['Piede',[76,384,70,390],14]];
 const TIMES=['Mattina','Pomeriggio','Indifferente'];
@@ -122,11 +127,12 @@ function text(){return `Ciao Alan, sono ${st.nome.trim()}. Vorrei un tatuaggio.
 Idea: ${st.idea.trim()}
 Stile: ${st.stile||'da decidere'}. Copertura: ${st.cover||'da dire'}
 Zona: ${st.zona}, circa ${st.cm} cm
-Foto: ${nFoto()?nFoto()+' nella richiesta':'nessuna'}
-Maggiorenne: ${st.eta||'da dire'}
-
+${files.length?'Foto: te le mando qui in chat ('+files.length+')\n':''}${st.works.length?'Tuoi lavori che mi piacciono: '+st.works.map(w=>WORKS.find(x=>x[0]===w)[1]).join(', ')+'\n':''}
 Date che preferisco:
-${st.giorni.map(g=>'• '+when(g)).join('\n')}`}
+${st.giorni.map(g=>'• '+when(g)).join('\n')}
+
+Maggiorenne: ${st.eta||'da dire'}`}
+const waLink=()=>`https://wa.me/${WA}?text=${encodeURIComponent(text())}`;
 
 const S={
 home:()=>`<div class="hero"><div class="mark">ALAN<b>38</b>TATTOO</div><video src="img/alan-cartoon.mp4" poster="img/alan-cartoon.jpg" width="800" height="450" muted loop playsinline autoplay onclick="this.paused?this.play():this.pause()" aria-label="Alan in versione cartoon tatua un 38 su un avambraccio"></video></div>
@@ -176,9 +182,9 @@ riepilogo:()=>`<h1>Controlla la richiesta</h1>
 ${st.eta==='No'?'<p class="dim">Alan ti dirà su WhatsApp se e come si può fare.</p>':''}`,
 
 chat:()=>{const g=st.giorni[st.prop],n=esc(st.nome.trim()),c=st.chat,ask='<div class="msg me">Quel giorno non riesco più, si può fare un’altra data?</div>';
-let h=(c?'':`<h1>La richiesta è pronta, ${n}</h1><p>Mandala ad Alan su WhatsApp. L’appuntamento vale quando è confermato.</p>`)+`<ol class="steps"><li class="${c<2?'on':''}">Nuova</li><li class="${c===2||c===4?'on':''}">Date proposte</li><li class="${c===3?'on':''}">Confermata</li></ol><div class="chat"><small>Chat WhatsApp simulata. Non parte nessun messaggio.</small><div class="msg me ${c?'cut':''}">${esc(text())}</div>`;
-if(c>=2){st.giorni.slice(0,st.prop+1).forEach((x,i)=>{h+=(i?ask:'')+`<div class="msg">${i?'Allora ti propongo':`Ciao ${n}! Mi piace l’idea. Ti propongo`} ${esc(when(x))}. Ti va bene?</div>`});
-if(c===4)h+=ask+`<div class="msg">Certo ${n}, scegli pure altri giorni e rimandameli.</div>`;h+='<small>Risposte di esempio, scritte per l’anteprima</small>'}
+let h=(c?'':`<h1>La richiesta è pronta, ${n}</h1><p>Si apre WhatsApp con il messaggio già scritto: ${WA?'':'scegli Alan tra i contatti e '}premi invia.${files.length?' Poi aggiungi le foto nella chat, perché non si allegano da sole.':''}</p>`)+`<ol class="steps"><li class="${c<2?'on':''}">Nuova</li><li class="${c===2||c===4?'on':''}">Date proposte</li><li class="${c===3?'on':''}">Confermata</li></ol><div class="chat">${c?`<small>Non l’hai ancora inviato? <a href="${esc(waLink())}" target="_blank" rel="noopener">Riapri WhatsApp</a></small>`:''}<div class="msg me ${c?'cut':''}">${esc(text())}</div>`;
+if(c>=2){h+='<small>Da qui è un esempio: la risposta di Alan è simulata</small>';st.giorni.slice(0,st.prop+1).forEach((x,i)=>{h+=(i?ask:'')+`<div class="msg">${i?'Allora ti propongo':`Ciao ${n}! Mi piace l’idea. Ti propongo`} ${esc(when(x))}. Ti va bene?</div>`});
+if(c===4)h+=ask+`<div class="msg">Certo ${n}, scegli pure altri giorni e rimandameli.</div>`;}
 if(c===3)h+=`<div class="msg me">Perfetto, confermo!</div></div><div class="done"><span>Appuntamento confermato</span><span class="d">${esc(long(g.d))}</span><span>${g.t==='Indifferente'?'L’orario lo decidi con Alan':esc(g.t)+', orario preciso da Alan'}</span><span>Via Galileo Galilei 81, Mammola (RC)</span></div>`;
 else h+='</div>';
 return h},
@@ -217,7 +223,7 @@ const FOOT={anticipo:()=>`<button class="go" data-pay>${{paypal:'Paga con PayPal
 pagato:'<button class="go" data-go="promemoria">Vedi il promemoria</button>',
 promemoria:()=>st.rem?'<button class="go" data-go="amico">Porta un amico</button>':'<div class="two"><button data-rem="sposta">Devo spostare</button><button class="go" data-rem="si">Ci sarò</button></div>',
 amico:()=>['<button class="go" data-ami="1">Invita su WhatsApp</button>','<button class="go" data-ami="2">Vedi quando l’amico conferma</button>','<button data-reset style="width:100%">Ricomincia l’anteprima</button>'][st.ami],
-chat:()=>[`<button class="go" data-chat="2">Invia su WhatsApp</button>`,'',`<div class="two"><button data-altro>Un’altra data</button><button class="go" data-chat="3">Confermo</button></div>`,`<button class="go" data-go="${st.paid?'pagato':'anticipo'}">${st.paid?'Vedi l’anticipo':'Paga l’anticipo'}</button>`,`<button class="go" data-go="date">Scegli altri giorni</button>`][st.chat]};
+chat:()=>[`<a class="go" data-wa href="${esc(waLink())}" target="_blank" rel="noopener">Apri WhatsApp</a>`,'',`<div class="two"><button data-altro>Un’altra data</button><button class="go" data-chat="3">Confermo</button></div>`,`<button class="go" data-go="${st.paid?'pagato':'anticipo'}">${st.paid?'Vedi l’anticipo':'Paga l’anticipo'}</button>`,`<button class="go" data-go="date">Scegli altri giorni</button>`][st.chat]};
 const CHECK={idea:()=>!st.idea.trim()&&'Scrivi due parole sulla tua idea.',zona:()=>!st.zona&&'Scegli una zona del corpo.',date:()=>!st.giorni.length&&'Scegli almeno un giorno.',nome:()=>!st.nome.trim()&&'Scrivi il tuo nome.',pay:()=>!st.pay&&'Scegli come vuoi pagare.',eta:()=>!st.eta&&'Dicci se hai compiuto 18 anni.'};
 
 // close-up of just the tattoo in each photo: photo width, height, then the crop's left, top, width in photo pixels
@@ -237,7 +243,7 @@ function fail(k){err=CHECK[k]();$('.err').textContent=err;return true}
 function sample(){Object.assign(st,{idea:'Un samurai con il cappello di paglia, di spalle, e qualche petalo rosso. È per ricordare un viaggio.',stile:'Realistico',cover:'No',zona:'Avambraccio destro',lato:'Fronte',cm:18,works:['samurai'],nome:'Giulia',eta:'Sì',chat:0,prop:0,pay:'',paid:false,rem:'',ami:0});
 const used=[];st.giorni=[[20,'Mattina'],[22,'Pomeriggio']].map(([n,t])=>{const d=plus(n);while(closed(d)||used.includes(iso(d)))d.setDate(d.getDate()+1);used.push(iso(d));return{d:iso(d),t}});month=null}
 
-app.addEventListener('click',e=>{const b=e.target.closest('button,g[data-z]');if(!b||b.disabled)return;const d=b.dataset;
+app.addEventListener('click',e=>{const b=e.target.closest('button,g[data-z],a[data-wa]');if(!b||b.disabled)return;const d=b.dataset;
 if(d.go)return go(d.go);
 if(d.like){if(!st.works.includes(d.like))st.works=[d.like,...st.works].slice(0,6);return go('idea')}
 if('sample'in d){sample();err='';return redraw()}
@@ -249,6 +255,7 @@ if(d.mon){month=new Date(month.getFullYear(),month.getMonth()+ +d.mon,1);return 
 if(d.d){const has=st.giorni.some(g=>g.d===d.d);if(!has&&st.giorni.length>=3){err='Hai già scelto 3 giorni. Toccane uno per toglierlo.';$('.err').textContent=err;return}
 st.giorni=has?st.giorni.filter(g=>g.d!==d.d):[...st.giorni,{d:d.d,t:'Indifferente'}].sort((a,b)=>a.d<b.d?-1:1);st.chat=st.prop=0;undo();err='';return redraw()}
 if(d.t){st.giorni[+d.t].t=d.v;return redraw()}
+if('wa'in d){st.chat=2;st.prop=0;undo();save();return void setTimeout(()=>{if(view==='chat'){redraw();scrollTo(0,0)}},400)}
 if(d.chat){st.chat=+d.chat;if(st.chat===0){st.prop=0;undo()}view==='chat'?(redraw(),scrollTo(0,document.body.scrollHeight)):go('chat');return}
 if('pay'in d){if(CHECK.pay())return fail('pay');st.paid=true;return go('pagato')}
 if(d.rem){st.rem=d.rem;redraw();return scrollTo(0,document.body.scrollHeight)}
