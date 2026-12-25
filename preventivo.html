@@ -24,6 +24,8 @@ a{color:inherit;text-underline-offset:4px}
 .mark b{display:block;font-size:28px;font-weight:600}
 main{padding:10px 16px 28px;display:grid;gap:26px}
 section{display:grid;gap:10px}
+.lead{font-size:19px;line-height:1.35}
+.try{display:flex;flex-wrap:wrap;gap:8px}.try a{flex:1 0 auto;min-height:44px;display:grid;place-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--up);font-weight:600;text-decoration:none}
 .start{background:var(--red);color:#fff;border-radius:4px;padding:12px 14px;display:flex;align-items:center;gap:14px}
 .start .n{font-size:44px;flex:none}
 .start s{display:block;font-size:22px;font-weight:500;text-decoration-thickness:2px}
@@ -44,7 +46,19 @@ dt{font-weight:600}dd{color:var(--dim)}
 <main>
 <section>
 <h1>Preventivo: sistema di prenotazione online</h1>
-<p>Richieste, date e anticipi in un solo posto, non più sparsi tra DM e WhatsApp.</p>
+<p class="lead">Richieste, date e anticipi in un solo posto, non più sparsi tra DM e WhatsApp.</p>
+<ul>
+<li><b>Richieste ordinate:</b> idea, zona, dimensioni, foto e giorni preferiti.</li>
+<li><b>Agenda dello studio:</b> richieste da accettare, rifiutare o spostare ad altra data.</li>
+<li><b>Anticipo:</b> con PayPal, carta o bonifico. Importo a scelta dello studio.</li>
+<li><b>Promemoria WhatsApp</b> al cliente prima dell'appuntamento.</li>
+<li><b>Porta un amico:</b> un invito da condividere con gli amici.</li>
+</ul>
+<div class="try"><a href="https://fnl-lab.github.io/alan38tattoo/">Prova la prenotazione</a><a href="https://fnl-lab.github.io/alan38tattoo/agenda">Vedi l'agenda</a></div>
+<p class="dim">L'anteprima è una simulazione: il sistema definitivo viene realizzato dopo la conferma.</p>
+</section>
+<section>
+<h2>Prezzi</h2>
 <div class="start"><span class="n"><s aria-label="Prezzo normale €250">€250</s>€100</span><span><b>Avvio, offerta di lancio.</b> €50 alla conferma e €50 quando il sistema va online.</span></div>
 <ul class="time" aria-label="Canone mese per mese">
 <li><span class="n">Gratis</span>mesi 1–3 online</li>
@@ -53,17 +67,6 @@ dt{font-weight:600}dd{color:var(--dim)}
 </ul>
 <p><b>Nei 3 mesi gratis la disdetta è libera.</b> I 12 mesi partono solo se il servizio continua.</p>
 <p id="iva" class="dim"><b>Prezzi al netto dell'IVA.</b> Fornitore con sede negli Stati Uniti: se lo studio ha partita IVA, l'IVA al 22% è a suo carico tramite reverse charge, circa €22 sull'avvio e €2,20 al mese (€4,40 dal mese 16). In regime forfettario non è detraibile.</p>
-</section>
-<section>
-<h2>Cosa comprende</h2>
-<ul>
-<li><b>Richieste ordinate:</b> idea, zona, dimensioni, foto e giorni preferiti.</li>
-<li><b>Agenda dello studio:</b> richieste da accettare, rifiutare o spostare ad altra data.</li>
-<li><b>Anticipo:</b> con PayPal, carta o bonifico. Importo a scelta dello studio.</li>
-<li><b>Promemoria WhatsApp</b> al cliente prima dell'appuntamento.</li>
-<li><b>Porta un amico:</b> un invito da condividere con gli amici.</li>
-</ul>
-<p class="dim">Anteprima: <a href="https://fnl-lab.github.io/alan38tattoo/">pagina cliente</a> e <a href="https://fnl-lab.github.io/alan38tattoo/agenda">agenda</a>. È una simulazione: il sistema definitivo viene realizzato dopo la conferma.</p>
 </section>
 <section>
 <h2>Condizioni</h2>
