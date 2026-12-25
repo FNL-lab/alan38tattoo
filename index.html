@@ -34,11 +34,11 @@ fieldset{border:0;padding:0;margin:0}legend,label.l{font-weight:600;padding:0;ma
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{flex:1 0 auto}
 [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 /* home */
-.hero{position:relative;height:210px;background:#000}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 9%;display:block}
-.hero::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--bg))}
+.hero{position:relative;background:#000}
+.hero video{width:100%;height:auto;aspect-ratio:16/9;display:block}
+.hero::after{content:"";position:absolute;inset:86% 0 0;pointer-events:none;background:linear-gradient(transparent,var(--bg))}
 .hero .mark{position:absolute;left:16px;top:16px;z-index:1;text-shadow:0 1px 10px #000}
-.home{padding:0 16px;display:grid;gap:12px;margin-top:-30px;position:relative}
+.home{padding:0 16px;display:grid;gap:12px;margin-top:4px;position:relative}
 .home h1{font-size:32px}
 .strip{display:flex;overflow-x:auto;gap:8px;margin:0 -16px;padding:3px 16px 6px}
 .strip>*{flex:0 0 72px;height:72px;min-height:0;padding:0;border:0;overflow:hidden;position:relative;background:#000;border-radius:4px}
@@ -123,7 +123,7 @@ Date che preferisco:
 ${st.giorni.map(g=>'• '+when(g)).join('\n')}`}
 
 const S={
-home:()=>`<div class="hero"><div class="mark">ALAN<b>38</b>TATTOO</div><img src="img/clown.jpg" alt="Avambraccio con volto clown realistico tatuato da Alan"></div>
+home:()=>`<div class="hero"><div class="mark">ALAN<b>38</b>TATTOO</div><video src="img/alan-cartoon.mp4" poster="img/alan-cartoon.jpg" width="800" height="450" muted loop playsinline ${matchMedia('(prefers-reduced-motion:reduce)').matches?'':'autoplay'} onclick="this.paused?this.play():this.pause()" aria-label="Alan in versione cartoon tatua un 38 su un avambraccio"></video></div>
 <div class="home"><h1>Il tuo prossimo tatuaggio parte da qui</h1>
 <p>Racconta l’idea ad Alan, scegli i giorni e continua su WhatsApp.</p>
 <button class="go" data-go="idea">Richiedi un appuntamento</button>
