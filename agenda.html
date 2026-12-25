@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Agenda Alan 38 Tattoo</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Cinzel:wght@500&family=Graduate&family=Oswald:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e0b0a;--up:#1b1614;--line:#342b27;--ink:#f3e9df;--dim:#b3a396;--red:#c93224;--hot:#ff7461;--skin:#c9a27e}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding-bottom:88px;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:34px}h2{font-size:24px}h3{font-size:20px;font-weight:500}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+img{display:block;max-width:100%;object-fit:cover}
+.dim{color:var(--dim)}small{font-size:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;max-width:1080px;margin:auto}
+.sign{font:500 13px/1 Cinzel,Georgia,serif;text-align:center;letter-spacing:.06em}
+.sign b{display:block;font:400 29px/1 Graduate,Georgia,serif;color:var(--bg);-webkit-text-stroke:1.3px var(--ink);letter-spacing:.04em;margin:-1px 0 0}
+.note{font-size:14px;line-height:1.3;color:var(--dim);text-align:right;max-width:230px}
+.note button{text-decoration:underline;text-underline-offset:3px;color:var(--ink);min-height:32px}
+main{max-width:1080px;margin:auto;padding:6px 16px 32px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+nav button{flex:0 1 240px;height:64px;font:500 18px Oswald,"Arial Narrow",sans-serif;color:var(--dim);text-align:center;border-top:3px solid transparent;margin-top:-1px}
+nav [aria-current]{color:var(--ink);border-color:var(--red)}
+nav i{font:600 14px Barlow,sans-serif;background:var(--red);color:#fff;border-radius:11px;padding:2px 7px;margin-left:6px}
+.seg{display:flex;gap:22px;margin:12px 0 18px;border-bottom:1px solid var(--line)}
+.seg button{min-height:44px;color:var(--dim);font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px}
+.seg [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.list{display:grid;gap:4px}
+.big{position:relative;display:block;width:100%;height:min(104vw,430px);overflow:hidden;border-radius:4px}
+.big img{width:100%;height:100%;object-position:50% 25%}
+.big div{position:absolute;inset:auto 0 0;padding:110px 16px 16px;background:linear-gradient(transparent,#0e0b0ad9 55%,#0e0b0a)}
+.row{display:grid;grid-template-columns:104px 1fr;gap:14px;width:100%;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row img,.nopic{width:104px;height:116px;border-radius:4px}
+.nopic{background:var(--up);display:grid;place-items:center;text-align:center;color:var(--dim);font-size:14px;padding:10px;line-height:1.25}
+.row p,.big p{margin-top:5px}
+.st{color:var(--skin)}.st.bad{color:var(--hot)}
+.back{min-height:44px;color:var(--dim);font-weight:500}
+.pics{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;scrollbar-width:none}
+.pics img{flex:0 0 100%;height:min(112vw,480px);scroll-snap-align:start}
+.pics img:not(:only-child){flex-basis:88%}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin:18px 0}
+.facts div{padding:11px 10px 11px 0;border-bottom:1px solid var(--line)}
+dt{font-size:14px;color:var(--dim)}dd{font-weight:500}
+.sec{margin-top:24px}.sec h3{margin-bottom:8px}
+.days li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.act{position:sticky;bottom:64px;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;margin-top:20px}
+.b{min-height:48px;padding:10px 16px;border-radius:4px;border:1px solid #6b5a50;font-weight:600;text-align:center}
+.b.p{background:var(--red);border-color:var(--red);color:#fff}.w{grid-column:1/-1}.b:disabled{opacity:.4;cursor:default}
+.demo{border:1px dashed #6b5a50;border-radius:4px;padding:14px;margin-top:22px;display:grid;gap:10px}
+.mh{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.mh button{width:48px;height:48px;font-size:26px;text-align:center;border-radius:4px;border:1px solid var(--line)}
+.mh span{display:flex;gap:6px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal small{text-align:center;color:var(--dim);padding-bottom:4px}
+.d{position:relative;height:clamp(58px,17vw,92px);background:var(--up);border-radius:3px;overflow:hidden;padding:4px 7px;display:flex;align-items:flex-start;font-weight:600}
+.d span{position:relative;text-shadow:0 0 4px #000,0 0 8px #000,0 1px 2px #000}
+.d .im{position:absolute;inset:0;display:flex}.d .im img{flex:1;width:0;height:100%}
+.d.off{background:none;color:#8d7d72;font-weight:400}.d:disabled{cursor:default}
+.d.past{opacity:.4}.d.hold{box-shadow:inset 0 0 0 2px var(--skin)}
+.d.now span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.d.on::after{content:"";position:absolute;inset:0;border:3px solid var(--ink);border-radius:3px}
+.d.on.pk::after{border-color:var(--red);background:#c9322455}
+.d em{position:absolute;right:6px;bottom:6px;width:9px;height:9px;border-radius:50%;background:var(--skin)}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--dim)}
+.key i{display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92dvh;background:var(--up);color:var(--ink);border-radius:10px 10px 0 0;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#000b}
+dialog .d,dialog .nopic{background:#2a221f}dialog .d.off{background:none}
+.in{padding:18px 16px 0}.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.x{width:44px;height:44px;margin:-8px -8px 0 0;text-align:center;font-size:28px;line-height:1;flex:none}
+.lab{font-weight:600;margin:20px 0 8px;display:block}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{min-height:44px;padding:8px 14px;border:1px solid #6b5a50;border-radius:4px;font-weight:500}
+.ch [aria-pressed=true]{background:var(--ink);color:#0e0b0a;border-color:var(--ink)}
+.ch button:disabled{opacity:.45;text-decoration:line-through}
+textarea{width:100%;font:inherit;line-height:1.4;color:var(--ink);background:var(--bg);border:1px solid #6b5a50;border-radius:4px;padding:12px;min-height:128px;resize:vertical}
+.warn{color:var(--hot);font-weight:500;margin-top:12px}
+.go{position:sticky;bottom:0;background:var(--up);padding:12px 0 16px;margin-top:12px;display:grid;gap:6px}.go small{text-align:center}
+#toast{position:fixed;inset:auto 12px 76px;margin:auto;max-width:520px;background:var(--ink);color:#0e0b0a;border-radius:4px;padding:6px 8px 6px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500;z-index:9;min-height:52px}
+#toast[hidden]{display:none}#toast button{min-height:44px;padding:0 10px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:760px){
+.list.n{grid-template-columns:1.1fr 1fr;gap:0 24px;align-items:start}.list.n .big{grid-row:span 4;height:480px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}.pics{margin:0}.act{position:static}
+dialog{margin:auto;border-radius:10px}.d{height:72px}}
+</style></head><body>
+<header><div class="sign" role="img" aria-label="Alan 38 Tattoo">ALAN<b>38</b>TATTOO</div>
+<p class="note">Anteprima con clienti inventati. Non parte nessun messaggio. <button data-a="reset">Ricomincia</button></p></header>
+<main id="m"></main>
+<nav aria-label="Sezioni"><button data-a="go" data-v="richieste" id="n1"></button><button data-a="go" data-v="calendario" id="n2">Calendario</button></nav>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),
+esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),
+day=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)},
+fmt=(s,o)=>day(s).toLocaleDateString('it-IT',o),
+lng=s=>fmt(s,{weekday:'long',day:'numeric',month:'long'}),sht=s=>fmt(s,{weekday:'short',day:'numeric',month:'short'}),
+cap=s=>s[0].toUpperCase()+s.slice(1),
+hr=t=>Math.floor(t)+':'+(t%1?'30':'00'),
+fest=['01-01','01-06','04-25','05-01','06-02','08-15','11-01','12-08','12-25','12-26'],
+today=()=>iso(new Date()),
+shut=s=>day(s).getDay()===0||fest.includes(s.slice(5))||S.off.includes(s),
+pic=(f,alt='')=>`<img src="img/${f}.jpg" alt="${esc(alt)}">`;
+let S={off:[]},ui={f:'new',mon:null,sel:null},F=null,prev=null,timer;
+
+function seed(){
+ S={off:[]};const G=[20,22].map(n=>{const x=new Date();x.setDate(x.getDate()+n);if(x.getDay()===0)x.setDate(x.getDate()+1);return iso(x)}),W=[],d=new Date();while(W.length<24){d.setDate(d.getDate()+1);if(!shut(iso(d))&&!G.includes(iso(d)))W.push(iso(d))}
+ S={off:[],
+ req:[
+ {id:'giulia',name:'Giulia R.',idea:'Samurai di spalle con petali rossi',zone:'Avambraccio destro',size:'18 cm',style:'Realistico',cover:'No, pelle libera',ago:'Pochi minuti fa',refs:['samurai'],pref:G,ps:['mattina','pomeriggio'],tot:2,st:'new',msg:'Un samurai con il cappello di paglia, di spalle, e qualche petalo rosso. È per ricordare un viaggio.'},
+ {id:'giada',name:'Giada M.',idea:'Volto con la maschera che si rompe',zone:'Avambraccio esterno, sinistro',size:'22 × 12 cm',style:'Realistico',cover:'No, pelle libera',ago:'2 ore fa',refs:['maschere','clown'],pref:[W[5],W[8],W[11]],ps:['mattina','mattina','indifferente'],tot:2,st:'new',msg:'Ciao Alan, ho visto questi due lavori sul tuo profilo. Vorrei un volto di donna con la maschera spezzata a metà, tutto in nero e grigio.'},
+ {id:'rocco',name:'Rocco T.',idea:'Leone sulla spalla, tigre fino al polso',zone:'Braccio destro intero',size:'Circa 55 cm',style:'Realistico',cover:'No, pelle libera',ago:'Ieri',refs:['leone'],pref:[W[1],W[10],W[13]],ps:['mattina','indifferente','mattina'],tot:4,st:'new',msg:'Vorrei tutto il braccio, partendo dalla spalla. So che servono più sedute, per me va bene il sabato o a metà settimana.'},
+ {id:'marta',name:'Marta F.',idea:'Rametto d’ulivo con una data',zone:'Clavicola destra',size:'9 × 3 cm',style:'Fineline',cover:'No, pelle libera',ago:'Ieri',refs:[],pref:[W[4],W[5]],ps:['pomeriggio','pomeriggio'],tot:1,st:'new',msg:'È il mio primo tatuaggio. Lo vorrei molto sottile, la data è quella di nascita di mia nonna.'},
+ {id:'domenico',name:'Domenico P.',idea:'Ritratto di donna, stile classico',zone:'Polpaccio sinistro',size:'28 × 15 cm',style:'Realistico',cover:'Sì, un vecchio tribale',ago:'2 giorni fa',refs:['ritratto'],pref:[W[7],W[14]],ps:['indifferente','pomeriggio'],tot:3,st:'new',msg:'Vorrei un ritratto come questo. Sotto c’è un tribale di 10 cm da coprire, posso mandarti una foto.'},
+ {id:'ilaria',name:'Ilaria S.',idea:'Santa con il rosario tra le mani',zone:'Avambraccio interno, destro',size:'24 × 11 cm',style:'Realistico',cover:'No, pelle libera',ago:'3 giorni fa',refs:['catrina'],pref:[W[2]],prop:[W[7],W[9]],pt:10,ph:4,tot:2,st:'wait',msg:'Vorrei un volto dolce, con il rosario che scende verso il polso.'},
+ {id:'antonio',name:'Antonio R.',idea:'Ultima cena',zone:'Avambraccio destro',size:'30 × 10 cm',style:'Realistico',cover:'No, pelle libera',ago:'Il mese scorso',refs:['cena'],pref:[W[1]],tot:3,dep:'pp',st:'ok',msg:'Continuiamo con le figure verso il gomito.'},
+ {id:'sara',name:'Sara L.',idea:'Guerriera con l’elmo',zone:'Braccio sinistro, esterno',size:'26 × 16 cm',style:'Realistico',cover:'No, pelle libera',ago:'Il mese scorso',refs:['guerriera'],pref:[W[3]],tot:2,dep:'bon',st:'ok',msg:'L’elmo con molti dettagli, lo sguardo di lato.'},
+ {id:'pietro',name:'Pietro C.',idea:'Volto con il passamontagna',zone:'Avambraccio esterno, destro',size:'20 × 12 cm',style:'Realistico',cover:'No, pelle libera',ago:'Il mese scorso',refs:['passamontagna'],pref:[W[3]],tot:1,dep:'cc',st:'ok',msg:'Trama della lana ben visibile.'}],
+ ses:[{id:1,r:'antonio',d:W[1],t:10,h:7,n:2},{id:2,r:'sara',d:W[3],t:10,h:4,n:1},{id:3,r:'pietro',d:W[6],t:15,h:4,n:1},{id:4,r:'antonio',d:W[10],t:10,h:7,n:3},{id:5,r:'sara',d:W[12],t:15,h:4,n:2}],nid:9};
+ const n=new Date();if(new Date(n.getFullYear(),n.getMonth()+1,0).getDate()-n.getDate()<8)n.setMonth(n.getMonth()+1,1);
+ ui={f:'new',mon:iso(n).slice(0,7)};ui.sel=(S.ses.find(s=>s.d.startsWith(ui.mon))||S.ses[0]).d}
+
+const R=id=>S.req.find(r=>r.id===id),first=r=>r.name.split(' ')[0],
+on=d=>S.ses.filter(s=>s.d===d).sort((a,b)=>a.t-b.t),
+hold=d=>S.req.filter(r=>r.st==='wait'&&r.prop.includes(d)),
+clash=(d,t,h,x)=>on(d).find(s=>s.id!==x&&s.t<t+h&&t<s.t+s.h),
+of=id=>S.ses.filter(s=>s.r===id).sort((a,b)=>a.d<b.d?-1:1),
+thumb=r=>r.refs[0]?pic(r.refs[0]):'<div class="nopic">Nessuna foto</div>';
+
+function status(r){const s=of(r.id);
+ if(r.st==='wait')return`<p class="st">Aspetti la risposta su ${r.prop.length===1?'una data':r.prop.length+' date'}</p>`;
+ if(r.st==='no')return'<p class="st bad">Rifiutata</p>';
+ if(r.st==='ok')return`<p class="st">${s.length?'Confermata, '+sht((s.find(x=>x.d>=today())||s[0]).d):'Accettata, senza data'}</p>`;
+ return`<p class="dim">${r.ago}</p>`}
+
+function vList(){
+ const G={new:['Nuove',r=>r.st==='new'],wait:['In attesa',r=>r.st==='wait'],done:['Chiuse',r=>['ok','no'].includes(r.st)]},L=S.req.filter(G[ui.f][1]);
+ return`<h1>Richieste</h1><div class="seg">${Object.entries(G).map(([k,[n,f]])=>`<button data-a="f" data-v="${k}" aria-pressed="${ui.f===k}">${n} ${S.req.filter(f).length}</button>`).join('')}</div>
+ <div class="list ${ui.f==='new'&&L[0]?.refs[0]?'n':''}">${L.map((r,i)=>i===0&&ui.f==='new'&&r.refs[0]
+ ?`<button class="big" data-a="go" data-v="richiesta-${r.id}">${pic(r.refs[0])}<div><h2>${r.idea}</h2><p>${r.name}, ${r.zone.toLowerCase()}, ${r.size.toLowerCase()}</p>${status(r)}</div></button>`
+ :`<button class="row" data-a="go" data-v="richiesta-${r.id}">${thumb(r)}<div><h3>${r.idea}</h3><p>${r.name}, ${r.zone.toLowerCase()}, ${r.size.toLowerCase()}</p>${status(r)}</div></button>`).join('')||`<p class="dim">${{new:'Hai risposto a tutte le richieste.',wait:'Nessun cliente deve ancora scegliere una data.',done:'Qui trovi le richieste accettate e rifiutate.'}[ui.f]}</p>`}</div>`}
+
+function vReq(r){const s=of(r.id);
+ return`<button class="back" data-a="go" data-v="richieste">‹ Richieste</button><div class="two"><div>
+ ${r.refs.length?`<div class="pics" tabindex="0" aria-label="Foto di riferimento">${r.refs.map((f,i)=>pic(f,'Foto di riferimento '+(i+1)+' di '+r.refs.length)).join('')}</div><p class="dim" style="margin-top:8px"><small>${r.refs.length>1?r.refs.length+' foto di riferimento, scorri':'1 foto di riferimento'}</small></p>`:'<div class="nopic" style="width:100%;height:120px">Il cliente non ha allegato foto</div>'}
+ </div><div><h1 style="margin-top:12px">${r.idea}</h1><p style="margin-top:6px">${r.name}, ${r.ago.toLowerCase()}</p>${r.st==='new'?'':status(r)}
+ <p style="margin-top:14px">“${r.msg}”</p>
+ <dl class="facts"><div><dt>Zona</dt><dd>${r.zone}</dd></div><div><dt>Misura</dt><dd>${r.size}</dd></div><div><dt>Stile</dt><dd>${r.style}</dd></div><div><dt>Copertura</dt><dd>${r.cover}</dd></div><div class="w"><dt>Maggiorenne</dt><dd>Sì, dichiarato nella richiesta</dd></div></dl>
+ ${r.st==='new'?`<h3>Date preferite</h3><ul class="days">${r.pref.map((d,i)=>`<li>${cap(lng(d))}${{mattina:', mattina',pomeriggio:', pomeriggio',indifferente:', mattina o pomeriggio'}[r.ps?.[i]]||''}<span class="${on(d).length?'st bad':'dim'}">${shut(d)?'Chiuso':on(d).length?'Hai già '+on(d).map(x=>R(x.r).name).join(' e '):'Libero'}</span></li>`).join('')}</ul>
+ <div class="act"><button class="b p w" data-a="open" data-v="yes" data-r="${r.id}">Accetta e fissa la seduta</button><button class="b" data-a="open" data-v="prop" data-r="${r.id}">Proponi date</button><button class="b" data-a="open" data-v="no" data-r="${r.id}">Rifiuta</button></div>`:''}
+ ${r.st==='wait'?`<h3>Date proposte</h3><ul class="days">${r.prop.map(d=>`<li>${cap(lng(d))}<span class="dim">${hr(r.pt)}–${hr(r.pt+r.ph)}</span></li>`).join('')}</ul>
+ <div class="act"><button class="b" data-a="open" data-v="prop" data-r="${r.id}">Cambia date</button><button class="b" data-a="open" data-v="no" data-r="${r.id}">Rifiuta</button></div>
+ <div class="demo"><p>Solo per l’anteprima: fai finta che ${first(r)} risponda e scelga una data.</p><div class="ch">${r.prop.map(d=>`<button data-a="pick" data-v="${d}" data-r="${r.id}">${cap(sht(d))}</button>`).join('')}</div></div>`:''}
+ ${r.st==='ok'?`<h3>Sedute</h3><ul class="days">${s.map(x=>`<li>${cap(lng(x.d))}<span class="dim">${hr(x.t)}–${hr(x.t+x.h)}, ${x.n} di ${r.tot}</span></li>`).join('')||'<li class="dim">Nessuna data fissata</li>'}</ul>
+ ${r.dep?`<div class="sec"><h3>Anticipo</h3><ul class="days"><li><span class="${owe(r)?'st bad':'st'}">${DEP[r.dep]}</span><span class="dim">Importo: lo decidi tu</span></li></ul>${r.dep==='bon'?`<button class="b" style="margin-top:12px;width:100%" data-a="paid" data-v="ar" data-r="${r.id}">Il bonifico è arrivato</button>`:''}</div>`:''}
+ ${r.dep==='pay'?`<div class="demo"><p>Solo per l’anteprima: fai finta che ${first(r)} paghi l’anticipo.</p><div class="ch"><button data-a="paid" data-v="pp" data-r="${r.id}">PayPal</button><button data-a="paid" data-v="bon" data-r="${r.id}">Bonifico</button><button data-a="paid" data-v="cc" data-r="${r.id}">Carta di credito</button></div></div>`:''}
+ <div class="act">${s.length?`<button class="b" data-a="see" data-v="${s[0].d}">Vedi in calendario</button>`:''}${s.length&&nextN(r)>r.tot?'':`<button class="b p" data-a="open" data-v="next" data-r="${r.id}">Fissa la seduta ${nextN(r)}</button>`}</div>`:''}
+ ${r.st==='no'?`<p class="dim">${r.why||''}</p><div class="act"><button class="b w" data-a="reopen" data-r="${r.id}">Riapri la richiesta</button></div>`:''}</div></div>`}
+const DEP={pay:'Da pagare',pp:'Pagato con PayPal',cc:'Pagato con carta di credito',bon:'In attesa del bonifico',ar:'Bonifico arrivato'},owe=r=>['pay','bon'].includes(r.dep);
+const slot=(r,d)=>r.ps?.[r.pref.indexOf(d)]==='pomeriggio'?15:10;
+const nextN=r=>Math.max(0,...of(r.id).map(s=>s.n))+1;
+
+function grid(mon,o={}){
+ const a=day(mon+'-01'),n=new Date(a.getFullYear(),a.getMonth()+1,0).getDate(),pad=(a.getDay()+6)%7,t=today();let h='';
+ for(const w of['lun','mar','mer','gio','ven','sab','dom'])h+=`<small>${w}</small>`;
+ h+='<i></i>'.repeat(pad);
+ for(let i=1;i<=n;i++){const d=mon+'-'+String(i).padStart(2,'0'),s=on(d),q=hold(d).filter(r=>r.id!==o.r),off=shut(d),past=d<t,sel=o.sel.includes(d);
+  h+=`<button class="d${off&&!s.length?' off':''}${past?' past':''}${q.length?' hold':''}${d===t?' now':''}${sel?' on':''}${o.pick?' pk':''}" data-a="${o.a}" data-v="${d}" ${o.pick&&(past||off||d===t)?'disabled':''} aria-pressed="${sel}" aria-label="${lng(d)}${s.length?', '+s.map(x=>R(x.r).name).join(', '):off?', chiuso':''}${q.length?', data proposta':''}">${s.length?`<div class="im">${s.map(x=>R(x.r).refs[0]?pic(R(x.r).refs[0]):'<b style="flex:1;background:#6b4a35"></b>').join('')}</div>`:''}<span>${i}</span>${o.pref?.includes(d)?'<em></em>':''}</button>`}
+ return`<div class="mh"><h2>${cap(a.toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</h2><span><button data-a="${o.a}M" data-v="-1" aria-label="Mese precedente">‹</button><button data-a="${o.a}M" data-v="1" aria-label="Mese successivo">›</button></span></div><div class="cal">${h}</div>`}
+const move=(m,n)=>{const d=day(m+'-01');d.setMonth(d.getMonth()+n);return iso(d).slice(0,7)};
+
+function sesRow(s,withDay){const r=R(s.r);return`<button class="row" data-a="open" data-v="ses" data-s="${s.id}">${thumb(r)}<div><h3>${withDay?cap(sht(s.d))+', ':''}${hr(s.t)}–${hr(s.t+s.h)}</h3><p>${r.name}, ${r.idea.toLowerCase()}</p><p class="dim">Seduta ${s.n} di ${r.tot}, ${r.zone.toLowerCase()}</p>${owe(r)?`<p class="st bad">Anticipo ${DEP[r.dep].toLowerCase()}</p>`:''}</div></button>`}
+function vCal(){const d=ui.sel,s=on(d),q=hold(d),nx=S.ses.filter(x=>x.d>=today()&&x.d!==d).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.t-b.t).slice(0,4);
+ return`<h1 style="margin-bottom:10px">Calendario</h1><div class="two"><div>${grid(ui.mon,{a:'day',sel:[d]})}<div class="key"><span><i style="background:linear-gradient(135deg,#c9a27e,#3a2a20)"></i>Seduta</span><span><i style="box-shadow:inset 0 0 0 2px var(--skin)"></i>Data proposta</span><span>Senza sfondo: chiuso</span></div></div>
+ <div><section class="sec" style="margin-top:20px"><h2>${cap(lng(d))}</h2>${s.map(x=>sesRow(x)).join('')}${q.map(r=>`<button class="row" data-a="go" data-v="richiesta-${r.id}">${thumb(r)}<div><h3>${hr(r.pt)}–${hr(r.pt+r.ph)}, proposta</h3><p>${r.name}, ${r.idea.toLowerCase()}</p><p class="st">Non ha ancora risposto</p></div></button>`).join('')}
+ ${!s.length&&!q.length?`<p class="dim" style="margin:8px 0 12px">${shut(d)?'Chiuso.':d<today()?'Nessuna seduta.':'Giornata libera.'}</p>`:''}
+ ${!s.length&&d>=today()&&(!shut(d)||S.off.includes(d))?`<button class="b" style="margin-top:8px" data-a="block" data-v="${d}">${S.off.includes(d)?'Riapri il giorno':'Chiudi questo giorno'}</button>`:''}</section>
+ <section class="sec"><h2>Prossime sedute</h2>${nx.map(x=>sesRow(x,1)).join('')||'<p class="dim">Nessun’altra seduta fissata.</p>'}</section></div></div>`}
+
+function auto(){const r=R(F.r),n=first(r),at=' alle '+hr(F.t);
+ if(F.k==='no')return`Ciao ${n}, grazie per la richiesta. ${{'Non è il mio stile':'Il disegno che hai in mente non è nel mio stile, preferisco dirtelo subito.','Agenda piena':'In questo periodo ho l’agenda piena e non riesco a darti una data.','Zona o misura non adatta':'Con quella zona e quella misura il risultato non mi convince. Se vuoi ne parliamo.','Altro motivo':'Purtroppo questa volta non riesco a farlo.'}[F.why]} Alan`;
+ if(!F.d.length)return'';
+ if(F.k==='prop')return`Ciao ${n}, mi piace l’idea. Sono libero ${F.d.length>1?'in queste date':'in questa data'}${at}: ${F.d.map(lng).join(', ')}. ${F.d.length>1?'Quale preferisci':'Ti va bene'}? Alan`;
+ if(F.k==='move')return`Ciao ${n}, devo spostare la seduta a ${lng(F.d[0])}${at}. Va bene per te? Alan`;
+ return`Ciao ${n}, ${F.k==='next'?'la prossima seduta è':'ci sto. Ti aspetto'} ${lng(F.d[0])}${at}, durata circa ${F.h} ore.${F.k==='yes'&&F.tot>1?` Prevedo ${F.tot} sedute in tutto.`:''} Alan`}
+
+function sheet(){if(!F)return;const D=$('dlg'),y=D.scrollTop,r=R(F.r),ae=document.activeElement?.dataset||{},head=t=>`<div class="top"><div><h2 id="dt">${t}</h2><p class="dim">${r.name}, ${r.idea.toLowerCase()}</p></div><button class="x" data-a="close" aria-label="Chiudi">×</button></div>`;let h;
+ const chips=(a,L,v)=>`<div class="ch">${L.map(([k,n,x])=>`<button data-a="${a}" data-v="${k}" aria-pressed="${k===v}" ${x?'disabled':''}>${n}</button>`).join('')}</div>`,
+ msg=()=>`<label class="lab" for="msg">Messaggio per ${first(r)}</label><textarea id="msg">${esc(F.msg??auto())}</textarea>`,
+ go=(t,x)=>`<div class="go"><button class="b p" data-a="ok" ${x?'disabled':''}>${t}</button><small class="dim">Anteprima: il messaggio non viene inviato</small></div>`;
+ if(F.k==='ses'){const s=S.ses.find(x=>x.id===F.s);
+  h=head(cap(lng(s.d)))+`<dl class="facts"><div><dt>Orario</dt><dd>${hr(s.t)}–${hr(s.t+s.h)}</dd></div><div><dt>Seduta</dt><dd>${s.n} di ${r.tot}</dd></div><div><dt>Zona</dt><dd>${r.zone}</dd></div><div><dt>Misura</dt><dd>${r.size}</dd></div><div class="w"><dt>Anticipo</dt><dd>${DEP[r.dep]||''}</dd></div></dl>
+  ${F.del?`<p>Vuoi annullare questa seduta con ${first(r)}?</p><div class="act" style="position:static;background:none"><button class="b" data-a="keep">No, tienila</button><button class="b p" data-a="del">Sì, annulla</button></div>`:`<div class="act" style="position:static;background:none"><button class="b w" data-a="go" data-v="richiesta-${r.id}">Apri la richiesta</button><button class="b" data-a="open" data-v="move" data-s="${s.id}">Sposta</button><button class="b" data-a="askdel">Annulla seduta</button></div>`}`}
+ else if(F.k==='no')h=head('Rifiuta la richiesta')+'<p class="lab">Motivo</p>'+chips('why',['Non è il mio stile','Agenda piena','Zona o misura non adatta','Altro motivo'].map(x=>[x,x]),F.why)+msg()+go('Rifiuta');
+ else{const multi=F.k==='prop',bad=F.d.map(d=>[d,clash(d,F.t,F.h,F.s)]).filter(x=>x[1]),late=F.t+F.h>20;
+  h=head({yes:'Fissa la seduta',prop:'Proponi fino a 3 date',move:'Sposta la seduta',next:'Fissa la seduta '+nextN(r)}[F.k])
+  +`<div style="margin-top:14px">${grid(F.mon,{a:'fd',sel:F.d,pick:1,pref:F.k==='yes'||multi?r.pref:[],r:r.id})}</div>${F.k==='yes'||multi?`<div class="key"><span><i style="background:var(--skin);border-radius:50%"></i>Chiesta da ${first(r)}</span></div>`:''}
+  <p class="lab">Durata</p>${chips('fh',[[2,'2 ore'],[4,'Mezza giornata, 4 ore'],[7,'Giornata, 7 ore']],F.h)}<p class="lab">Inizio</p>${chips('ft',[[10,'10:00'],[11.5,'11:30'],[15,'15:00'],[17,'17:00']].map(([t,n])=>[t,n,t+F.h>20]),F.t)}
+  ${F.k==='yes'?'<p class="lab">Sedute previste</p>'+chips('fn',[1,2,3,4,5].map(n=>[n,n]),F.tot):''}
+  ${bad.map(([d,s])=>`<p class="warn" role="alert">${cap(sht(d))} hai già ${R(s.r).name}, ${hr(s.t)}–${hr(s.t+s.h)}. Cambia giorno o orario.</p>`).join('')}
+  ${F.d.length?msg():`<p class="dim" style="margin-top:18px">Tocca ${multi?'i giorni che vuoi proporre':'un giorno nel calendario'}.</p>`}`
+  +go(multi?(F.d.length>1?`Proponi ${F.d.length} date`:'Proponi la data'):F.d[0]?'Conferma '+sht(F.d[0])+', '+hr(F.t):'Conferma',!F.d.length||bad.length||late)}
+ D.innerHTML=`<div class="in">${h}</div>`;if(!D.open)D.showModal();D.scrollTop=y;
+ if(ae.a)[...D.querySelectorAll('[data-a]')].find(e=>e.dataset.a===ae.a&&e.dataset.v===ae.v)?.focus({preventScroll:true})}
+
+function open(k,r,s){const x=s&&S.ses.find(q=>q.id===+s);r=x?x.r:r;const q=R(r);
+ F={k,r,s:x?x.id:null,t:x?x.t:q.pt||10,h:x?x.h:q.ph||(q.tot>1?4:2),tot:q.tot,why:'Non è il mio stile',d:[]};
+ if(k==='yes'){F.d=q.pref.filter(d=>!shut(d)&&d>today()&&!clash(d,slot(q,d),F.h)).slice(0,1);if(F.d[0])F.t=slot(q,F.d[0])}
+ if(k==='prop'&&q.st==='wait')F.d=[...q.prop];
+ if(k==='move')F.d=[x.d];
+ const b=k==='next'&&of(r).at(-1)?.d;F.mon=(F.d[0]||(b&&b>today()?b:'')||q.pref.find(d=>d>today())||today()).slice(0,7);
+ $('dlg').scrollTop=0;sheet()}
+function close(){F=null;$('dlg').open&&$('dlg').close()}
+function toast(t){$('toast').innerHTML=`<span>${t}</span><button data-a="undo">Annulla</button>`;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,8000)}
+const save=()=>prev=JSON.stringify(S);
+function done(t){close();draw();toast(t)}
+function book(r,d,t,h){S.ses.push({id:S.nid++,r:r.id,d,t,h,n:nextN(r)});r.st='ok';r.dep??='pay';ui.mon=d.slice(0,7);ui.sel=d}
+
+function draw(){const h=location.hash.slice(1),r=h.startsWith('richiesta-')&&R(h.slice(10)),c=h==='calendario',n=S.req.filter(r=>r.st==='new').length;
+ $('m').innerHTML=c?vCal():r?vReq(r):vList();
+ $('n1').innerHTML='Richieste'+(n?` <i>${n}</i>`:'');$('n1').toggleAttribute('aria-current',!c);$('n2').toggleAttribute('aria-current',c)}
+const A={
+ go(v){close();if(location.hash.slice(1)===v)scrollTo(0,0);else location.hash=v},
+ f(v){ui.f=v;draw()},
+ day(v){ui.sel=v;draw()},dayM(v){ui.mon=move(ui.mon,+v);draw()},
+ see(v){ui.sel=v;ui.mon=v.slice(0,7);location.hash='calendario'},
+ open(v,e){open(v,e.r,e.s)},close,
+ fd(v){if(F.k==='prop'){if(F.d.includes(v))F.d=F.d.filter(x=>x!==v);else if(F.d.length<3)F.d=[...F.d,v].sort()}else{F.d=[v];const q=R(F.r);if(F.k==='yes'&&q.pref.includes(v)&&slot(q,v)+F.h<=20)F.t=slot(q,v)}F.msg=null;sheet()},
+ fdM(v){F.mon=move(F.mon,+v);sheet()},
+ fh(v){F.h=+v;if(F.t+F.h>20)F.t=10;F.msg=null;sheet()},ft(v){F.t=+v;F.msg=null;sheet()},fn(v){F.tot=+v;F.msg=null;sheet()},why(v){F.why=v;F.msg=null;sheet()},
+ askdel(){F.del=1;sheet()},keep(){F.del=0;sheet()},
+ del(){save();const s=S.ses.find(x=>x.id===F.s);S.ses=S.ses.filter(x=>x!==s);done('Seduta annullata.')},
+ ok(){save();const r=R(F.r),{k,d,t,h}=F;
+  if(k==='no'){r.st='no';r.why=F.why;delete r.prop;done('Richiesta rifiutata.')}
+  else if(k==='prop'){Object.assign(r,{st:'wait',prop:d,pt:t,ph:h});done(d.length>1?'Date proposte a '+first(r)+'.':'Data proposta a '+first(r)+'.')}
+  else if(k==='move'){Object.assign(S.ses.find(x=>x.id===F.s),{d:d[0],t,h});ui.sel=d[0];ui.mon=d[0].slice(0,7);done('Seduta spostata a '+sht(d[0])+'.')}
+  else{if(k==='yes')r.tot=F.tot;book(r,d[0],t,h);done('Seduta fissata per '+sht(d[0])+'.')}},
+ pick(v,e){const r=R(e.r),c=clash(v,r.pt,r.ph);if(c){prev=JSON.stringify(S);return toast('Quel giorno ora è occupato da '+R(c.r).name+'. Cambia date.')}save();book(r,v,r.pt,r.ph);delete r.prop;done(first(r)+' ha scelto '+sht(v)+'.')},
+ paid(v,e){save();const r=R(e.r);r.dep=v;done('Anticipo di '+first(r)+': '+DEP[v].toLowerCase().replace('paypal','PayPal')+'.')},
+ reopen(v,e){save();R(e.r).st='new';done('Richiesta riaperta.')},
+ block(v){save();const o=S.off.includes(v);S.off=o?S.off.filter(x=>x!==v):[...S.off,v];done(o?'Giorno riaperto.':'Giorno chiuso.')},
+ undo(){S=JSON.parse(prev);$('toast').hidden=true;close();draw()},
+ reset(){save();seed();$('toast').hidden=true;draw();A.go('richieste')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v,b.dataset);else if(e.target===$('dlg'))close()});
+document.addEventListener('input',e=>{if(e.target.id==='msg')F.msg=e.target.value});
+$('dlg').addEventListener('close',()=>F=null);
+addEventListener('hashchange',()=>{close();draw();scrollTo(0,0)});
+function start(d){seed();if(d?.S&&d.on===today()){S=d.S;ui=d.ui}draw();if(d?.F&&d.on===today()){F=d.F;sheet()}}
+start();
+}</script></body></html>
