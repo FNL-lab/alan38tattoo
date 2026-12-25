@@ -35,7 +35,7 @@ fieldset{border:0;padding:0;margin:0}legend,label.l{font-weight:600;padding:0;ma
 [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 /* home */
 .hero{position:relative;background:#000}
-.hero video{width:100%;height:auto;aspect-ratio:16/9;display:block}
+.hero video,.hero img{width:100%;height:auto;aspect-ratio:16/9;display:block}
 .hero::after{content:"";position:absolute;inset:86% 0 0;pointer-events:none;background:linear-gradient(transparent,var(--bg))}
 .hero .mark{position:absolute;left:16px;top:16px;z-index:1;text-shadow:0 1px 10px #000}
 .home{padding:0 16px;display:grid;gap:12px;margin-top:4px;position:relative}
@@ -123,7 +123,7 @@ Date che preferisco:
 ${st.giorni.map(g=>'• '+when(g)).join('\n')}`}
 
 const S={
-home:()=>`<div class="hero"><div class="mark">ALAN<b>38</b>TATTOO</div><video src="img/alan-cartoon.mp4" poster="img/alan-cartoon.jpg" width="800" height="450" muted loop playsinline ${matchMedia('(prefers-reduced-motion:reduce)').matches?'':'autoplay'} onclick="this.paused?this.play():this.pause()" aria-label="Alan in versione cartoon tatua un 38 su un avambraccio"></video></div>
+home:()=>`<div class="hero"><div class="mark">ALAN<b>38</b>TATTOO</div><video src="img/alan-cartoon.mp4" poster="img/alan-cartoon.jpg" width="800" height="450" muted loop playsinline autoplay onclick="this.paused?this.play():this.pause()" aria-label="Alan in versione cartoon tatua un 38 su un avambraccio"></video></div>
 <div class="home"><h1>Il tuo prossimo tatuaggio parte da qui</h1>
 <p>Racconta l’idea ad Alan, scegli i giorni e continua su WhatsApp.</p>
 <button class="go" data-go="idea">Richiedi un appuntamento</button>
@@ -220,7 +220,7 @@ function size(){const t=$('#tt');if(!t)return;t.style.height=st.cm*2.6+'px';t.st
 function draw(){const i=STEPS.indexOf(view),f=FOOT[view];
 app.innerHTML=view==='home'?S.home():`<header><button data-back aria-label="Indietro"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><span class="at">${i>=0?`Passo ${i+1} di ${STEPS.length}`:({chat:'Alan Tattoo su WhatsApp',anticipo:'Anticipo',pagato:'Anticipo',promemoria:'Promemoria',amico:'Porta un amico'})[view]||''}</span><div class="mark" style="font-size:10px">ALAN<b style="font-size:19px">38</b>TATTOO</div></header>
 ${i>=0?`<div class="bar" aria-hidden="true">${STEPS.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`:''}<main>${S[view]()}</main>
-<footer><p class="err" role="alert">${err}</p>${f?(typeof f==='function'?f():f):`<button class="go" data-next>${view==='riepilogo'?'Prepara la richiesta':'Continua'}</button>`}</footer>`;size()}
+<footer><p class="err" role="alert">${err}</p>${f?(typeof f==='function'?f():f):`<button class="go" data-next>${view==='riepilogo'?'Prepara la richiesta':'Continua'}</button>`}</footer>`;size();cartoon()}
 // redraw in place, keeping focus and scroll
 function redraw(){const a=document.activeElement,k=a&&['set','v','w','d','t','mon','z'].filter(k=>a.dataset?.[k]!=null).map(k=>`[data-${k}="${CSS.escape(a.dataset[k])}"]`).join(''),y=scrollY,x=$('.strip')?.scrollLeft;draw();if(x)$('.strip').scrollLeft=x;scrollTo(0,y);if(k)$(k)?.focus({preventScroll:true});save()}
 const complete=()=>!['idea','zona','date','nome','eta'].some(k=>CHECK[k]());
@@ -255,6 +255,10 @@ if(view==='riepilogo'){for(const k of['idea','zona','date','nome','eta'])if(CHEC
 go(STEPS[STEPS.indexOf(view)+1])}});
 app.addEventListener('input',e=>{const k=e.target.dataset.in;if(k){st[k]=e.target.value;if(k==='zona'){if(/Schiena/.test(st.zona))st.lato='Retro';if(/Petto|Addome/.test(st.zona))st.lato='Fronte';redraw()}save()}if(e.target.id==='r'){st.cm=+e.target.value;size();save()}});
 app.addEventListener('change',e=>{if(e.target.id!=='file')return;const all=[...e.target.files].filter(f=>f.type.startsWith('image/')),room=6-nFoto();files.push(...all.slice(0,room).map(f=>URL.createObjectURL(f)));err=all.length>room?'Puoi aggiungere al massimo 6 foto.':'';redraw()});
+// The cartoon starts by itself. Where the phone refuses to autoplay video (iPhone in Low Power Mode), an animated image takes its place.
+function cartoon(){const v=$('.hero video');if(!v)return;
+const swap=()=>{if(!v.isConnected||v.currentTime>0)return;const i=new Image(800,450),on='img/alan-cartoon.webp',off='img/alan-cartoon.jpg';i.alt=v.getAttribute('aria-label');i.src=on;i.onclick=()=>{i.src=i.src.endsWith(on)?off:on};i.onload=()=>{i.onload=null;if(v.isConnected&&v.paused)v.replaceWith(i)}};
+v.muted=true;v.play()?.catch(e=>{if(e.name==='NotAllowedError')swap()});setTimeout(()=>{if(v.paused)swap()},3000)}
 function route(){show(location.hash.slice(1)||'home')}
 addEventListener('hashchange',route);
 function start(d){let o=d?.st;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
