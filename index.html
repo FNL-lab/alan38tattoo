@@ -49,6 +49,12 @@ fieldset{border:0;padding:0;margin:0}legend,label.l{font-weight:600;padding:0;ma
 .strip .up{display:grid;place-content:center;text-align:center;background:var(--up);border:1px dashed #8a776c;font-size:14px;font-weight:600;line-height:1.15;cursor:pointer}
 .up:focus-within{outline:3px solid var(--skin)}
 .vh{position:absolute;width:1px;height:1px;opacity:0}
+.cta{display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:8px 9px 8px 24px;border:0;border-radius:29px;font-size:18px;transition:transform .15s,background .15s}
+.cta svg{flex:none;background:#fff;color:var(--red);border-radius:50%}
+.cta:active{transform:scale(.98)}@media(hover:hover){.cta:hover{background:#c22f21}}
+.foot{margin-top:auto;border-top:1px solid var(--line);padding:16px;display:flex;gap:18px;align-items:center}
+address{font-style:normal;line-height:1.5}address a{color:var(--ink);display:inline-block;padding:4px 0;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){.cta{transition:none}}
 /* body */
 #map{display:block;height:316px;max-width:100%;margin:auto;touch-action:manipulation}
 #map .s{stroke:#4d403a;fill:none;stroke-linecap:round}#map .f{fill:#4d403a}
@@ -125,10 +131,10 @@ ${st.giorni.map(g=>'• '+when(g)).join('\n')}`}
 const S={
 home:()=>`<div class="hero"><div class="mark">ALAN<b>38</b>TATTOO</div><video src="img/alan-cartoon.mp4" poster="img/alan-cartoon.jpg" width="800" height="450" muted loop playsinline autoplay onclick="this.paused?this.play():this.pause()" aria-label="Alan in versione cartoon tatua un 38 su un avambraccio"></video></div>
 <div class="home"><h1>Il tuo prossimo tatuaggio parte da qui</h1>
-<button class="go" data-go="idea">Richiedi un appuntamento</button>
-<p class="dim">Fineline e realistico, Mammola (RC)</p>
+<button class="go cta" data-go="idea">Richiedi un appuntamento<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 20h14M21 14l6 6-6 6"/></svg></button>
 <h2>Oppure parti da un lavoro di Alan</h2>
-<div class="strip" tabindex="0" aria-label="Lavori di Alan">${WORKS.map(w=>`<button data-like="${w[0]}">${pic(w[0])}</button>`).join('')}</div></div>`,
+<div class="strip" tabindex="0" aria-label="Lavori di Alan">${WORKS.map(w=>`<button data-like="${w[0]}">${pic(w[0])}</button>`).join('')}</div></div>
+<div class="foot"><div class="mark">ALAN<b>38</b>TATTOO</div><address>Mammola (RC)<br><span class="dim">Fineline e realistico</span><br><a href="https://www.instagram.com/alantattoo38/" target="_blank" rel="noopener">Instagram @alantattoo38</a></address></div>`,
 
 idea:()=>`<h1>Cosa vuoi tatuarti?</h1>
 <div><label class="vh" for="idea">La tua idea</label><textarea id="idea" data-in="idea" rows="3" placeholder="Il soggetto, il significato, i dettagli che contano per te">${esc(st.idea)}</textarea>
