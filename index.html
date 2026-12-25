@@ -38,7 +38,7 @@ fieldset{border:0;padding:0;margin:0}legend,label.l{font-weight:600;padding:0;ma
 .hero video,.hero img{width:100%;height:auto;aspect-ratio:16/9;display:block}
 .hero::after{content:"";position:absolute;inset:86% 0 0;pointer-events:none;background:linear-gradient(transparent,var(--bg))}
 .hero .mark{position:absolute;left:16px;top:16px;z-index:1;text-shadow:0 1px 10px #000}
-.home{padding:0 16px;display:grid;gap:12px;margin-top:4px;position:relative}
+.home{padding:0 16px 12px;display:grid;gap:12px;margin-top:4px;position:relative}
 .home h1{font-size:32px}
 .strip{display:flex;overflow-x:auto;gap:8px;margin:0 -16px;padding:3px 16px 6px}
 .strip>*{flex:0 0 72px;height:72px;min-height:0;padding:0;border:0;overflow:hidden;position:relative;background:#000;border-radius:4px}
@@ -128,8 +128,7 @@ home:()=>`<div class="hero"><div class="mark">ALAN<b>38</b>TATTOO</div><video sr
 <button class="go" data-go="idea">Richiedi un appuntamento</button>
 <p class="dim">Fineline e realistico, Mammola (RC)</p>
 <h2>Oppure parti da un lavoro di Alan</h2>
-<div class="strip" tabindex="0" aria-label="Lavori di Alan">${WORKS.map(w=>`<button data-like="${w[0]}">${pic(w[0])}</button>`).join('')}</div>
-<small style="padding-bottom:12px">Anteprima: nessuna richiesta parte davvero e nessun pagamento è reale.</small></div>`,
+<div class="strip" tabindex="0" aria-label="Lavori di Alan">${WORKS.map(w=>`<button data-like="${w[0]}">${pic(w[0])}</button>`).join('')}</div></div>`,
 
 idea:()=>`<h1>Cosa vuoi tatuarti?</h1>
 <div><label class="vh" for="idea">La tua idea</label><textarea id="idea" data-in="idea" rows="3" placeholder="Il soggetto, il significato, i dettagli che contano per te">${esc(st.idea)}</textarea>
