@@ -52,7 +52,7 @@ fieldset{border:0;padding:0;margin:0}legend,label.l{font-weight:600;padding:0;ma
 .cta{display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:8px 9px 8px 24px;border:0;border-radius:29px;font-size:18px;transition:transform .15s,background .15s}
 .cta svg{flex:none;background:#fff;color:var(--red);border-radius:50%}
 .cta:active{transform:scale(.98)}@media(hover:hover){.cta:hover{background:#c22f21}}
-.foot{margin-top:auto;border-top:1px solid var(--line);padding:16px;display:flex;gap:18px;align-items:center}
+.foot{margin-top:auto;border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:18px;align-items:center}
 address{font-style:normal;line-height:1.5}address a{color:var(--ink);display:inline-block;padding:4px 0;text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){.cta{transition:none}}
 /* body */
@@ -134,7 +134,7 @@ home:()=>`<div class="hero"><div class="mark">ALAN<b>38</b>TATTOO</div><video sr
 <button class="go cta" data-go="idea">Richiedi un appuntamento<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 20h14M21 14l6 6-6 6"/></svg></button>
 <h2>Oppure parti da un lavoro di Alan</h2>
 <div class="strip" tabindex="0" aria-label="Lavori di Alan">${WORKS.map(w=>`<button data-like="${w[0]}">${pic(w[0])}</button>`).join('')}</div></div>
-<div class="foot"><div class="mark">ALAN<b>38</b>TATTOO</div><address>Mammola (RC)<br><span class="dim">Fineline e realistico</span><br><a href="https://www.instagram.com/alantattoo38/" target="_blank" rel="noopener">Instagram @alantattoo38</a></address></div>`,
+<div class="foot"><div class="mark">ALAN<b>38</b>TATTOO</div><address><a href="https://maps.app.goo.gl/KNuyVmGy3Ac6NEmb7" target="_blank" rel="noopener">Via Galileo Galilei 81<br>89045 Mammola (RC)</a><br><span class="dim">Fineline e realistico</span><br><a href="https://www.instagram.com/alantattoo38/" target="_blank" rel="noopener">Instagram @alantattoo38</a></address></div>`,
 
 idea:()=>`<h1>Cosa vuoi tatuarti?</h1>
 <div><label class="vh" for="idea">La tua idea</label><textarea id="idea" data-in="idea" rows="3" placeholder="Il soggetto, il significato, i dettagli che contano per te">${esc(st.idea)}</textarea>
@@ -179,7 +179,7 @@ chat:()=>{const g=st.giorni[st.prop],n=esc(st.nome.trim()),c=st.chat,ask='<div c
 let h=(c?'':`<h1>La richiesta è pronta, ${n}</h1><p>Mandala ad Alan su WhatsApp. L’appuntamento vale quando è confermato.</p>`)+`<ol class="steps"><li class="${c<2?'on':''}">Nuova</li><li class="${c===2||c===4?'on':''}">Date proposte</li><li class="${c===3?'on':''}">Confermata</li></ol><div class="chat"><small>Chat WhatsApp simulata. Non parte nessun messaggio.</small><div class="msg me ${c?'cut':''}">${esc(text())}</div>`;
 if(c>=2){st.giorni.slice(0,st.prop+1).forEach((x,i)=>{h+=(i?ask:'')+`<div class="msg">${i?'Allora ti propongo':`Ciao ${n}! Mi piace l’idea. Ti propongo`} ${esc(when(x))}. Ti va bene?</div>`});
 if(c===4)h+=ask+`<div class="msg">Certo ${n}, scegli pure altri giorni e rimandameli.</div>`;h+='<small>Risposte di esempio, scritte per l’anteprima</small>'}
-if(c===3)h+=`<div class="msg me">Perfetto, confermo!</div></div><div class="done"><span>Appuntamento confermato</span><span class="d">${esc(long(g.d))}</span><span>${g.t==='Indifferente'?'L’orario lo decidi con Alan':esc(g.t)+', orario preciso da Alan'}</span><span>Mammola (RC)</span></div>`;
+if(c===3)h+=`<div class="msg me">Perfetto, confermo!</div></div><div class="done"><span>Appuntamento confermato</span><span class="d">${esc(long(g.d))}</span><span>${g.t==='Indifferente'?'L’orario lo decidi con Alan':esc(g.t)+', orario preciso da Alan'}</span><span>Via Galileo Galilei 81, Mammola (RC)</span></div>`;
 else h+='</div>';
 return h},
 
@@ -194,7 +194,7 @@ ${st.pay==='bonifico'?`<dl><div><dt>Intestatario e IBAN</dt><dd>Li inserirà Ala
 
 pagato:()=>{const g=st.giorni[st.prop],b=st.pay==='bonifico';return `<h1>${b?'Bonifico segnalato':'Anticipo pagato'}</h1>
 <p>${b?'Alan conferma l’anticipo quando il bonifico arriva sul conto.':`Grazie ${esc(st.nome.trim())}, è tutto a posto. Ci vediamo in studio.`}</p>
-<div class="done"><span>Il tuo appuntamento</span><span class="d">${esc(long(g.d))}</span><span>${g.t==='Indifferente'?'L’orario lo decidi con Alan':esc(g.t)+', orario preciso da Alan'}</span><span>Mammola (RC)</span></div>
+<div class="done"><span>Il tuo appuntamento</span><span class="d">${esc(long(g.d))}</span><span>${g.t==='Indifferente'?'L’orario lo decidi con Alan':esc(g.t)+', orario preciso da Alan'}</span><span>Via Galileo Galilei 81, Mammola (RC)</span></div>
 <dl><div><dt>Anticipo</dt><dd>${b?'In attesa del bonifico':'Pagato con '+(st.pay==='paypal'?'PayPal':'carta di credito')}</dd></div></dl>
 <small>Pagamento simulato: nessun importo è stato addebitato.</small>`},
 
