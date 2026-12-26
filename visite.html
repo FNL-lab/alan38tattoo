@@ -20,7 +20,9 @@ const $=i=>document.getElementById(i),K='non-contare';
 let ok=true;try{if(localStorage.getItem(K)===null)localStorage.setItem(K,'1')}catch{ok=false}
 function me(){const off=ok&&localStorage.getItem(K)==='1';$('me').textContent=!ok?'This browser blocks storage, so your visits here are counted.':off?'Your visits from this browser are not counted.':'Your visits from this browser are counted.';$('sw').textContent=off?'Count this browser':'Don’t count this browser';$('sw').hidden=!ok}
 $('sw').addEventListener('click',()=>{localStorage.setItem(K,localStorage.getItem(K)==='1'?'0':'1');me()});me();
-const get=async k=>{const r=await fetch(CONTA.API+'get/'+CONTA.NS+'/'+k,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(10000)});if(r.status===404)return 0;if(!r.ok)throw r.status;return (await r.json()).value};
+const once=async k=>{const r=await fetch(CONTA.API+'get/'+CONTA.NS+'/'+k,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(10000)});if(r.status===404)return 0;if(!r.ok)throw r.status;return (await r.json()).value};
+// the counter allows 30 requests every 10 seconds: when it refuses, wait and try again
+const get=async(k,n=2)=>{try{return await once(k)}catch(e){if(!n)throw e;$('state').textContent='Loading, this can take a few seconds…';await new Promise(r=>setTimeout(r,10500));return get(k,n-1)}};
 const row=(t,a,b)=>{const r=document.createElement('tr');[t,a,b].forEach((x,i)=>{const c=document.createElement(i?'td':'th');if(!i)c.scope='row';c.textContent=x;r.append(c)});return r};
 (async()=>{try{
 const P=[['cliente','Client booking'],['agenda','Alan’s agenda'],['preventivo','Preventivo']],D=[...Array(7)].map((_,i)=>{const d=new Date(CONTA.oggi()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-i);return d.toISOString().slice(0,10)});
