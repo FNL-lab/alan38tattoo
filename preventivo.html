@@ -31,10 +31,10 @@ section{display:grid;gap:10px}
 .start{background:var(--red);color:#fff;border-radius:4px;padding:12px 14px;display:flex;align-items:center;gap:14px}
 .start .n{font-size:44px;flex:none}
 h3{font:500 20px/1.1 Oswald,"Arial Narrow",Impact,sans-serif;margin:0}
-.duo{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(11,auto);gap:0 8px;font-size:15px;line-height:1.3}
-.duo>div{display:grid;grid-row:span 11;grid-template-rows:subgrid;align-content:start;background:var(--up);border:2px solid var(--line);border-radius:4px;padding:14px 12px 6px}.duo .best{border-color:var(--skin)}
+.duo{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(12,auto);gap:0 8px;font-size:15px;line-height:1.3}
+.duo>div{display:grid;grid-row:span 12;grid-template-rows:subgrid;align-content:start;background:var(--up);border:2px solid var(--line);border-radius:4px;padding:14px 12px 6px}.duo .best{border-color:var(--skin)}
 .duo .n{display:block;font-size:36px;margin:6px 0 4px}.duo .who{margin:8px 0 12px;font-weight:500;color:var(--skin)}
-.duo ul{display:grid;grid-row:span 8;grid-template-rows:subgrid;gap:0;padding:0;list-style:none}.duo li{position:relative;padding:6px 0 6px 20px;border-top:1px solid var(--line)}
+.duo ul{display:grid;grid-row:span 9;grid-template-rows:subgrid;gap:0;padding:0;list-style:none}.duo li{position:relative;padding:6px 0 6px 20px;border-top:1px solid var(--line)}
 .duo li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:600}.duo li span{display:block}.duo .in span{color:var(--skin)}.duo .no{color:var(--dim)}.duo .no::before{content:"+";color:var(--dim)}
 .duo .free{justify-self:start;margin-top:10px;padding:3px 8px;border-radius:3px;background:var(--red);color:#fff;font-weight:600}.duo ul{margin-top:12px}.dim b{color:var(--ink)}
 .pay{display:grid;grid-template-columns:1fr 1fr}.pay a{text-align:center;line-height:1.3}.pay small{font-size:15px;font-weight:400;color:var(--skin)}
@@ -69,9 +69,10 @@ table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:15px;line
 <li>Pagina personale</li>
 <li>Richieste con foto e giorni</li>
 <li>Agenda appuntamenti</li>
-<li>Anticipi con PayPal, carta o bonifico</li>
-<li>Promemoria WhatsApp già scritti, da inviare con un tocco</li>
-<li class="no">Promemoria WhatsApp automatici <span>+€4 al mese</span></li>
+<li>Pagina del cliente con stato e anticipo: PayPal, carta o bonifico</li>
+<li>Email automatiche a cliente e studio</li>
+<li>Promemoria WhatsApp da inviare con un tocco</li>
+<li class="no">WhatsApp automatico <span>+€4 al mese</span></li>
 <li class="no">Porta un amico <span>+€4 al mese</span></li>
 <li class="no">Consenso digitale <span>+€4 al mese</span></li>
 </ul></div>
@@ -80,9 +81,10 @@ table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:15px;line
 <li>Pagina personale</li>
 <li>Richieste con foto e giorni</li>
 <li>Agenda appuntamenti</li>
-<li>Anticipi con PayPal, carta o bonifico</li>
-<li>Promemoria WhatsApp già scritti, da inviare con un tocco</li>
-<li class="in"><b>Promemoria WhatsApp automatici</b> <span>incluso</span></li>
+<li>Pagina del cliente con stato e anticipo: PayPal, carta o bonifico</li>
+<li>Email automatiche a cliente e studio</li>
+<li>Promemoria WhatsApp da inviare con un tocco</li>
+<li class="in"><b>WhatsApp automatico</b> <span>incluso</span></li>
 <li class="in"><b>Porta un amico</b> <span>incluso</span></li>
 <li class="in"><b>Consenso digitale</b> <span>incluso</span></li>
 </ul></div>
@@ -90,7 +92,7 @@ table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:15px;line
 <table>
 <thead><tr><th>Extra</th><th>A cosa serve</th></tr></thead>
 <tbody>
-<tr><th>Promemoria automatici</th><td>Partono da soli su WhatsApp prima dell'appuntamento, senza inviarli a mano.</td></tr>
+<tr><th>WhatsApp automatico</th><td>Richiesta accettata, appuntamento confermato e promemoria arrivano al cliente da soli.</td></tr>
 <tr><th>Porta un amico</th><td>QR code in studio: quando l'amico prenota, regalo per entrambi scelto dallo studio.</td></tr>
 <tr><th>Consenso digitale</th><td>Modulo firmato dal telefono prima di arrivare. Attivo dopo aver definito la gestione dei dati.</td></tr>
 </tbody>
