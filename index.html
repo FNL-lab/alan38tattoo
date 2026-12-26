@@ -88,6 +88,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
 .save{display:grid;gap:8px;background:var(--up);border-radius:4px;padding:12px 14px}
 .demo{margin-top:auto;border:1px dashed var(--line);border-radius:4px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px}.demo small{flex-basis:100%}.demo button{flex:1 0 auto;font-weight:500;font-size:15px}
 .mine{display:flex;align-items:center;justify-content:space-between;text-align:left;border-color:var(--skin);font-weight:500}.mine b{display:block}
+.pick1 :disabled{opacity:.5;cursor:default}
 .pick1 button::first-letter{text-transform:uppercase}
 .lock{background:linear-gradient(#0e0b0a99,#0e0b0ae6),url(img/maschere.jpg) 50% 20%/cover;border:1px solid var(--line);border-radius:20px;padding:12px;text-align:center;display:grid;gap:2px}.push{background:var(--ink);color:var(--bg);border-radius:12px;padding:12px;text-align:left;margin-top:8px}.push b,.push span{display:block}
 details{border:1px solid var(--line);border-radius:4px}summary{padding:10px 12px;min-height:44px;cursor:pointer;font-weight:500;font-size:15px}details .msg{border-radius:0 0 4px 4px}
@@ -116,10 +117,11 @@ const WORKS=[['samurai','Samurai con fiori rossi'],['leone','Manica con leone'],
 const STEPS=['idea','stile','copertura','zona','misura','foto','date','nome'];
 const PAIRS=[['Braccio',[54,92,44,146],20],['Avambraccio',[42,160,33,208],16],['Mano',[30,224,28,232],14],['Coscia',[82,224,80,288],27],['Polpaccio',[79,308,78,364],20],['Piede',[76,384,70,390],14]];
 const TIMES=['Mattina','Pomeriggio','Indifferente'];
-const blank=()=>({idea:'',stile:'',cover:'',zona:'',lato:'Fronte',cm:15,works:[],giorni:[],nome:'',tel:'',mail:'',eta:'',s:'',prop:0,pay:'',paid:false,arr:false,ami:0});
+const blank=()=>({idea:'',stile:'',cover:'',zona:'',lato:'Fronte',cm:15,works:[],giorni:[],nome:'',tel:'',mail:'',eta:'',s:'',lost:'',prop:0,pay:'',paid:false,arr:false,ami:0});
 const KEY='alan-richiesta-1';
 let st=blank(),files=[],view='',month=null,err='',edit=false; // edit: changing one answer from the summary
-// st.s is the booking status: '' not sent, sent, date (choose one), due (deposit, 48 hours), no (refused), exp (48 hours over)
+// st.s is the booking status: '' not sent, sent, date (choose one), due (deposit to pay within 48 hours), no (refused), exp (48 hours over), taken (someone else paid first; st.lost is that day).
+// An unpaid date is only proposed: whoever pays first gets it
 const undo=()=>{st.pay='';st.paid=st.arr=false;st.ami=0};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 // date helpers: local days as y-m-d
@@ -138,9 +140,9 @@ const pic=w=>`<img src="img/${w}.jpg" alt="${(WORKS.find(x=>x[0]===w)||['',''])[
 // an appointment is confirmed only once the deposit is in: at once with PayPal or card, when Alan sees the money with a bank transfer
 const confirmed=()=>st.paid&&(st.pay!=='bonifico'||st.arr);
 const stat=()=>st.s!=='due'?st.s:confirmed()?'ok':st.paid?'bon':'due';
-const STATUS={sent:'Richiesta inviata',date:'Scegli la data',due:'Anticipo da pagare',bon:'Bonifico in arrivo',ok:'Confermato',no:'Rifiutata',exp:'Tempo scaduto'};
+const STATUS={sent:'Richiesta inviata',date:'Scegli la data',due:'Anticipo da pagare',bon:'Bonifico in arrivo',ok:'Confermato',no:'Rifiutata',exp:'Tempo scaduto',taken:'Data non disponibile'};
 const steps=n=>`<ol class="steps">${['Richiesta inviata','Scegli la data','Anticipo da pagare','Confermato'].map((x,i)=>`<li class="${i===n?'on':''}">${x}</li>`).join('')}</ol>`;
-const card=()=>{const g=st.giorni[st.prop],ok=confirmed(),t=g.t==='Indifferente'?'L’orario lo decidi con Alan':esc(g.t)+', orario preciso da Alan';return `<div class="done ${ok?'':'held'}"><span>${ok?'Appuntamento confermato':st.paid?'Data riservata, in attesa del bonifico':'Data riservata per 48 ore, in attesa dell’anticipo'}</span><span class="d">${esc(long(g.d))}</span><span>${t}</span>${ok?'<span>Via Galileo Galilei 81, Mammola (RC)</span>':''}</div>`};
+const card=()=>{const g=st.giorni[st.prop],ok=confirmed(),t=g.t==='Indifferente'?'L’orario lo decidi con Alan':esc(g.t)+', orario preciso da Alan';return `<div class="done ${ok?'':'held'}"><span>${ok?'Appuntamento confermato':st.paid?'Data bloccata mentre arriva il bonifico':'Data proposta, non ancora prenotata'}</span><span class="d">${esc(long(g.d))}</span><span>${t}</span>${ok?'<span>Via Galileo Galilei 81, Mammola (RC)</span>':''}</div>`};
 
 // Automatic alerts, same text by email and WhatsApp, each time Alan, the deposit or the 48 hours change the status. Only a link to the booking page.
 const alertBox=(sub,t)=>`<details><summary>Avviso inviato via email e WhatsApp (simulato)</summary><div class="msg"><b>${sub}</b>
@@ -190,7 +192,7 @@ date:()=>{const now=new Date(),first=new Date(now.getFullYear(),now.getMonth(),1
 const y=month.getFullYear(),m=month.getMonth(),skip=month>first?0:Math.max(0,now.getDate()-1-(now.getDay()+6)%7),pad=skip?0:(month.getDay()+6)%7,n=new Date(y,m+1,0).getDate(),today=iso(now);
 return `<h1>Quando ti va bene?</h1><small>Fino a 3 giorni. Esempio: domenica e festivi chiuso.</small>
 <div><div class="mon"><button data-mon="-1" aria-label="Mese precedente" ${month<=first?'disabled':''}>‹</button><h2>${month.toLocaleDateString('it-IT',{month:'long',year:'numeric'})}</h2><button data-mon="1" aria-label="Mese successivo" ${(y-first.getFullYear())*12+m-first.getMonth()>=5?'disabled':''}>›</button></div>
-<div class="cal">${['lun','mar','mer','gio','ven','sab','dom'].map(d=>`<small>${d}</small>`).join('')}${'<i></i>'.repeat(pad)}${Array.from({length:n-skip},(_,j)=>{const i=j+skip,dd=new Date(y,m,i+1),d=iso(dd);return `<button data-d="${d}" aria-label="${long(d)}" aria-pressed="${st.giorni.some(g=>g.d===d)}" ${d<=today||closed(dd)?'disabled':''}>${i+1}</button>`}).join('')}</div></div>
+<div class="cal">${['lun','mar','mer','gio','ven','sab','dom'].map(d=>`<small>${d}</small>`).join('')}${'<i></i>'.repeat(pad)}${Array.from({length:n-skip},(_,j)=>{const i=j+skip,dd=new Date(y,m,i+1),d=iso(dd);return `<button data-d="${d}" aria-label="${long(d)}" aria-pressed="${st.giorni.some(g=>g.d===d)}" ${d<=today||closed(dd)||d===st.lost?'disabled':''}>${i+1}</button>`}).join('')}</div></div>
 <div>${st.giorni.map((g,i)=>`<div class="pick"><b>${day(g.d).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})}</b>${TIMES.map(t=>`<button data-t="${i}" data-v="${t}" aria-pressed="${g.t===t}">${t}</button>`).join('')}</div>`).join('')}</div>`},
 
 nome:()=>`<h1>I tuoi contatti</h1>
@@ -210,16 +212,17 @@ sent:()=>`${steps(0)}<h1>Richiesta inviata</h1><p>Grazie ${n}! Alan la guarda e 
 <div class="save"><b>Salva il link della tua pagina</b><span>Riaprila quando vuoi. Ti avvisiamo via email e WhatsApp quando Alan risponde.</span><button data-copy>Copia il link</button></div>
 <small>Invio e link simulati: Alan non riceve nulla e i tuoi dati restano su questo telefono.</small>`,
 date:()=>`${steps(1)}<h1>Scegli la data</h1><p>Ad Alan piace la tua idea. Tocca il giorno che preferisci:</p>
-<div class="pick1">${st.giorni.map((g,i)=>`<button data-si="${i}">${esc(long(g.d))}<small>${g.t==='Indifferente'?'Mattina o pomeriggio':esc(g.t)}</small></button>`).join('')}</div>
+<div class="pick1">${st.giorni.map((g,i)=>`<button data-si="${i}" ${g.d===st.lost?'disabled':''}>${esc(long(g.d))}<small>${g.d===st.lost?'Non più disponibile':g.t==='Indifferente'?'Mattina o pomeriggio':esc(g.t)}</small></button>`).join('')}</div>
 <button class="link" data-edit="date">Nessuna va bene, scelgo altri giorni</button>${alertBox('Scegli la data','ad Alan piace la tua idea. Scegli il giorno che preferisci:')}`,
-due:()=>`${steps(2)}<h1>Anticipo da pagare</h1>${card()}<p>Hai 48 ore per pagare l’anticipo e confermare. Dopo, la data torna libera.</p>${alertBox('Data riservata per 48 ore',`Alan ha accettato la tua richiesta. La data di ${esc(when(g))}, è riservata per te. Paga l’anticipo entro 48 ore per confermarla:`)}`,
-bon:()=>`${steps(2)}<h1>Bonifico in arrivo</h1>${card()}<p>Le 48 ore sono ferme. Appena Alan vede il bonifico sul conto, qui leggi “Confermato”.</p>`,
+due:()=>`${steps(2)}<h1>Anticipo da pagare</h1>${card()}<p>Hai 48 ore per pagare l’anticipo. La data è prenotata solo quando paghi: fino ad allora può prenderla qualcun altro.</p>${alertBox('Anticipo da pagare',`Alan ha accettato la tua richiesta per ${esc(when(g))}. Paga l’anticipo entro 48 ore: la data è prenotata solo quando paghi.`)}`,
+bon:()=>`${steps(2)}<h1>Bonifico in arrivo</h1>${card()}<p>Non è ancora confermato. Appena Alan vede il bonifico sul conto, qui leggi “Confermato”.</p>`,
 ok:()=>`${steps(3)}<h1>Appuntamento confermato</h1><p>Grazie ${n}, l’anticipo è arrivato. Ci vediamo in studio.</p>${card()}
 <dl><div><dt>Anticipo</dt><dd>${st.pay==='bonifico'?'Bonifico arrivato':'Pagato con '+(st.pay==='paypal'?'PayPal':'carta di credito')}</dd></div></dl>
 ${alertBox('Appuntamento confermato',`l’anticipo è arrivato. Ci vediamo ${esc(when(g))}, in Via Galileo Galilei 81, Mammola (RC). Tutti i dettagli:`)}
 <small>Pagamento simulato: nessun importo è stato addebitato.</small>`,
 no:()=>`<h1>Richiesta rifiutata</h1><p>Ciao ${n}, questa volta Alan non può fare il tuo tatuaggio.</p><p>Puoi cambiare idea, misura o giorni e mandare una nuova richiesta.</p>${alertBox('Richiesta rifiutata','questa volta Alan non può fare il tuo tatuaggio. Puoi mandare una nuova richiesta:')}`,
-exp:()=>`<h1>Tempo scaduto</h1><p>Le 48 ore sono passate senza l’anticipo, quindi ${esc(long(g.d))} è di nuovo libero.</p><p>Se vuoi ancora il tatuaggio, scegli altri giorni e rimanda la richiesta.</p>${alertBox('Tempo scaduto',`le 48 ore sono passate senza l’anticipo e la data è di nuovo libera. Se vuoi ancora il tatuaggio, scegli altri giorni:`)}`
+exp:()=>`<h1>Tempo scaduto</h1><p>L’anticipo non è arrivato in tempo, quindi l’appuntamento non è stato prenotato.</p><p>Se vuoi ancora il tatuaggio, scegli i giorni e rimanda la richiesta.</p>${alertBox('Tempo scaduto','l’anticipo non è arrivato in tempo, quindi l’appuntamento non è stato prenotato. Se vuoi ancora il tatuaggio, scegli i giorni:')}`,
+taken:()=>`${steps(1)}<h1>Data non disponibile</h1><p>Un’altra persona ha pagato prima l’anticipo per ${esc(long(st.lost))}.</p><p>Tu non hai pagato nulla: scegli un’altra data.</p>${alertBox('Data non disponibile',`un’altra persona ha pagato prima l’anticipo per ${esc(long(st.lost))}. Tu non hai pagato nulla: scegli un’altra data:`)}`
 })[stat()]()+`<div class="more"><button class="link" data-write>Scrivi su WhatsApp</button><small role="status">Solo se hai domande</small></div>${DEMO[stat()]?`<div class="demo"><small>Solo per l’anteprima, simula:</small>${DEMO[stat()].map(([k,l])=>`<button data-sim="${k}">${l}</button>`).join('')}</div>`:''}`},
 
 anticipo:()=>`${steps(2)}<h1>Come vuoi pagare l’anticipo?</h1>
@@ -247,13 +250,13 @@ ${st.ami===2?`<div class="done"><span>Avviso di esempio</span><span class="d">L�
 };
 const PAYS=[['paypal','PayPal','Accedi a PayPal e paghi da lì'],['bonifico','Bonifico','Fai il bonifico dalla tua banca'],['carta','Carta di credito','Paghi su una pagina protetta']];
 const FOOT={riepilogo:()=>'<button class="go" data-invia>Invia richiesta</button>',
-prenotazione:()=>({due:'<button class="go" data-go="anticipo">Paga l’anticipo</button>',ok:'<button class="go" data-go="promemoria">Vedi il giorno prima</button>',no:'<button class="go" data-go="idea">Nuova richiesta</button>',exp:'<button class="go" data-edit="date">Scegli altri giorni</button>'})[stat()]||'',
+prenotazione:()=>({due:'<button class="go" data-go="anticipo">Paga l’anticipo</button>',ok:'<button class="go" data-go="promemoria">Vedi il giorno prima</button>',no:'<button class="go" data-go="idea">Nuova richiesta</button>',exp:'<button class="go" data-edit="date">Scegli i giorni</button>',taken:st.giorni.some(g=>g.d!==st.lost)?'<button class="go" data-sim="date">Scegli un’altra data</button>':'<button class="go" data-edit="date">Scegli altri giorni</button>'})[stat()]||'',
 anticipo:()=>'',
 paga:()=>`<button class="go" data-pay>${st.pay==='bonifico'?'Ho fatto il bonifico':'Paga ora'}</button>`,
 promemoria:()=>'<button class="go" data-go="amico">Porta un amico</button>',
 amico:()=>['<button class="go" data-ami="1">Invia l’invito</button>','<button class="go" data-ami="2">Vedi quando l’amico prenota</button>','<button data-reset style="width:100%">Ricomincia l’anteprima</button>'][st.ami]};
 // preview only: what Alan or time would do
-const DEMO={sent:[['date','Alan propone le date'],['due','Alan accetta subito'],['no','Alan rifiuta']],due:[['exp','Passano 48 ore']],bon:[['arr','Alan vede il bonifico']]};
+const DEMO={sent:[['date','Alan propone le date'],['due','Alan accetta subito'],['no','Alan rifiuta']],due:[['taken','Un altro paga prima'],['exp','Passano 48 ore']],bon:[['arr','Alan vede il bonifico'],['exp','Non arriva']]};
 const CHECK={idea:()=>!st.idea.trim()&&'Scrivi due parole sulla tua idea.',zona:()=>!st.zona&&'Scegli una zona del corpo.',date:()=>!st.giorni.length&&'Scegli almeno un giorno.',nome:()=>!st.nome.trim()&&'Scrivi il tuo nome.',pay:()=>!st.pay&&'Scegli come vuoi pagare.',tel:()=>st.tel.replace(/\D/g,'').length<8&&'Scrivi il tuo numero WhatsApp.',mail:()=>!/^\S+@\S+\.\S+$/.test(st.mail.trim())&&'Scrivi la tua email.',eta:()=>!st.eta&&'Dicci se hai compiuto 18 anni.'};
 
 // close-up of just the tattoo in each photo: photo width, height, then the crop's left, top, width in photo pixels
@@ -271,12 +274,12 @@ function show(v){v=OLD[v]||v;const mine=/prenotazione|anticipo|paga|promemoria|a
 const after=()=>edit||view==='nome'?'riepilogo':STEPS[STEPS.indexOf(view)+1];
 function go(v){show(v);if(location.hash.slice(1)!==view)location.hash=view}
 function fail(k){err=CHECK[k]();$('.err').textContent=err;return true}
-function sample(){Object.assign(st,{idea:'Un samurai con il cappello di paglia, di spalle, e qualche petalo rosso. È per ricordare un viaggio.',stile:'Realistico',cover:'No',zona:'Avambraccio destro',lato:'Fronte',cm:18,works:['samurai'],nome:'Giulia',tel:'333 000 0000',mail:'giulia@example.com',eta:'Sì',s:'',prop:0,pay:'',paid:false,arr:false,ami:0});
+function sample(){Object.assign(st,{idea:'Un samurai con il cappello di paglia, di spalle, e qualche petalo rosso. È per ricordare un viaggio.',stile:'Realistico',cover:'No',zona:'Avambraccio destro',lato:'Fronte',cm:18,works:['samurai'],nome:'Giulia',tel:'333 000 0000',mail:'giulia@example.com',eta:'Sì',s:'',lost:'',prop:0,pay:'',paid:false,arr:false,ami:0});
 const used=[];st.giorni=[[20,'Mattina'],[22,'Pomeriggio']].map(([n,t])=>{const d=plus(n);while(closed(d)||used.includes(iso(d)))d.setDate(d.getDate()+1);used.push(iso(d));return{d:iso(d),t}});month=null}
 
 app.addEventListener('click',e=>{const b=e.target.closest('button,g[data-z]');if(!b||b.disabled)return;const d=b.dataset;
 if(d.go){edit=false;return go(d.go)}
-if(d.edit){edit=true;return go(d.edit)}
+if(d.edit){edit=true;if(d.edit==='date'&&st.lost&&st.giorni.some(g=>g.d===st.lost)){st.giorni=st.giorni.filter(g=>g.d!==st.lost);st.s='';st.prop=0}return go(d.edit)}
 if(d.like){if(!st.works.includes(d.like))st.works=[d.like,...st.works].slice(0,6);return go('idea')}
 if('sample'in d){sample();return go('riepilogo')}
 if(d.set){st[d.set]=d.v;err='';redraw();if(/stile|cover|pay/.test(d.set)){const from=view;setTimeout(()=>{if(view===from)go(d.set==='pay'?'paga':after())},180)}return}
@@ -290,7 +293,7 @@ if(d.t){st.giorni[+d.t].t=d.v;return redraw()}
 if('invia'in d){for(const k of['idea','zona','date','nome','tel','mail','eta'])if(CHECK[k]()){edit=true;go(/tel|mail|eta/.test(k)?'nome':k);return fail(k)}
 st.s='sent';st.prop=0;undo();return go('prenotazione')}
 if(d.si){st.prop=+d.si;st.s='due';undo();redraw();return scrollTo(0,0)}
-if(d.sim){if(d.sim==='arr')st.arr=true;else{st.s=d.sim;if(d.sim==='due')st.prop=0}redraw();return scrollTo(0,0)}
+if(d.sim){if(d.sim==='arr')st.arr=true;else{st.s=d.sim;if(d.sim==='due')st.prop=0;if(d.sim==='taken')st.lost=st.giorni[st.prop].d}redraw();return scrollTo(0,0)}
 if('copy'in d){b.textContent='Link copiato (simulato)';return}
 if('write'in d){$('.more small').textContent='Apre la chat (simulato)';return}
 if('pay'in d){if(CHECK.pay())return fail('pay');st.paid=true;return go('prenotazione')}
