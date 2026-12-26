@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Website visits</title>
+<style>
+:root{--bg:#0e0b0a;--up:#1b1614;--ink:#f3ebe4;--dim:#b3a59b;--line:#3a302b;--red:#c93224}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:24px 16px 40px}
+main{max-width:520px;margin:auto;display:grid;gap:22px}h1{font-size:26px;line-height:1.2}h2{font-size:18px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:10px 0;border-bottom:1px solid var(--line);text-align:right;font-weight:400}th:first-child{text-align:left}thead th{color:var(--dim);font-size:14px}tfoot *{font-weight:600}
+.me{background:var(--up);border-radius:6px;padding:14px}button{font:inherit;color:var(--ink);background:none;border:1px solid #6d5d54;border-radius:4px;min-height:44px;padding:8px 14px;margin-top:10px}
+small,.dim{color:var(--dim);font-size:14px}
+</style></head><body><main>
+<div><h1>Website visits</h1><p class="dim" id="state" role="status">Loading…</p></div>
+<div class="me"><p id="me"></p><button id="sw"></button></div>
+<section><h2>By page</h2><table><thead><tr><th scope="col">Page</th><th scope="col">Alan’s link</th><th scope="col">Everyone else</th></tr></thead><tbody id="pages"></tbody><tfoot id="sum"></tfoot></table></section>
+<section><h2>Last 7 days</h2><table><thead><tr><th scope="col">Day</th><th scope="col">Alan’s link</th><th scope="col">Everyone else</th></tr></thead><tbody id="days"></tbody></table></section>
+<small>One visit is one page opened. Counting started on 26 December 2026. Alan’s link shows that the link was opened, not who opened it.</small>
+</main>
+<script src="conta.js"></script>
+<script>
+const $=i=>document.getElementById(i),K='non-contare';
+let ok=true;try{if(localStorage.getItem(K)===null)localStorage.setItem(K,'1')}catch{ok=false}
+function me(){const off=ok&&localStorage.getItem(K)==='1';$('me').textContent=!ok?'This browser blocks storage, so your visits here are counted.':off?'Your visits from this browser are not counted.':'Your visits from this browser are counted.';$('sw').textContent=off?'Count this browser':'Don’t count this browser';$('sw').hidden=!ok}
+$('sw').addEventListener('click',()=>{localStorage.setItem(K,localStorage.getItem(K)==='1'?'0':'1');me()});me();
+const get=async k=>{const r=await fetch(CONTA.API+'get/'+CONTA.NS+'/'+k,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(10000)});if(r.status===404)return 0;if(!r.ok)throw r.status;return (await r.json()).value};
+const row=(t,a,b)=>{const r=document.createElement('tr');[t,a,b].forEach((x,i)=>{const c=document.createElement(i?'td':'th');if(!i)c.scope='row';c.textContent=x;r.append(c)});return r};
+(async()=>{try{
+const P=[['cliente','Client booking'],['agenda','Alan’s agenda'],['preventivo','Preventivo']],D=[...Array(7)].map((_,i)=>{const d=new Date(CONTA.oggi()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-i);return d.toISOString().slice(0,10)});
+const pair=k=>Promise.all([get('alan.'+k),get('altri.'+k)]);
+const [p,d]=await Promise.all([Promise.all(P.map(x=>pair(x[0]))),Promise.all(D.map(pair))]);
+P.forEach((x,i)=>$('pages').append(row(x[1],...p[i])));$('sum').append(row('Total',p.reduce((s,x)=>s+x[0],0),p.reduce((s,x)=>s+x[1],0)));
+D.forEach((x,i)=>$('days').append(row(i?new Date(x+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}):'Today',...d[i])));
+$('state').textContent='Updated at '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+}catch{$('state').textContent='The counter isn’t answering right now. Reload the page in a minute.'}})();
+</script></body></html>
