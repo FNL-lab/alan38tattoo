@@ -20,13 +20,16 @@ img{display:block;max-width:100%;object-fit:cover}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px 4px;max-width:1080px;margin:auto}
 .sign{font:500 10px/1 Cinzel,Georgia,serif;text-align:center;letter-spacing:.06em}
 .sign b{display:block;font:400 22px/1 Graduate,Georgia,serif;color:var(--bg);-webkit-text-stroke:1.1px var(--ink);letter-spacing:.04em;margin:-1px 0 0}
-.note{font-size:14px;line-height:1.3;color:var(--dim);text-align:right;max-width:230px}
+.note{font-size:14px;line-height:1.3;color:var(--dim);text-align:right;max-width:230px;margin-left:auto}#bell{position:relative;width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;flex:none}#bell i{position:absolute;top:3px;right:3px;font:600 12px/18px Barlow,sans-serif;min-width:18px;border-radius:9px;background:var(--red);color:#fff;text-align:center}
+#toast .nf{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center;text-align:left;text-decoration:none;font-weight:500;padding:4px 0;flex:1}.nf b{display:block;font-weight:600}.nf>i{font:400 17px/36px Graduate,Georgia,serif;text-align:center;border-radius:4px;background:#0e0b0a;color:var(--ink)}
+.nl{display:block;width:100%;padding:9px 0;border-bottom:1px solid var(--line)}.nl b{font-weight:600}.nl.u b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--hot);margin-right:7px;vertical-align:1px}
 .note{line-height:1.25}.note button{text-decoration:underline;text-underline-offset:3px;color:var(--ink);padding:4px 0}
 main{max-width:1080px;margin:auto;padding:0 16px 20px}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
 nav button{flex:0 1 240px;height:54px;font:500 17px Oswald,"Arial Narrow",sans-serif;color:var(--dim);text-align:center;border-top:3px solid transparent;margin-top:-1px}
 nav [aria-current]{color:var(--ink);border-color:var(--red)}
 nav i{font:600 14px Barlow,sans-serif;background:var(--red);color:#fff;border-radius:11px;padding:2px 7px;margin-left:6px}
+.ml{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;min-height:44px;border-bottom:1px solid var(--line)}.ml .dim{flex:none;font-size:14px}
 .more{min-height:44px;margin-top:6px;font-size:14px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
 .seg{display:flex;justify-content:space-between;gap:8px;max-width:440px;font-size:clamp(13px,4.1vw,16px);margin:0 0 2px;border-bottom:1px solid var(--line)}
 .seg button{min-height:44px;color:var(--dim);font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px}
@@ -93,7 +96,7 @@ textarea{width:100%;font:inherit;line-height:1.4;color:var(--ink);background:var
 dialog{margin:auto;border-radius:10px}}
 </style></head><body>
 <header><div class="sign" role="img" aria-label="Alan 38 Tattoo">ALAN<b>38</b>TATTOO</div>
-<p class="note">Anteprima con clienti inventati. Non parte nessun messaggio. <button data-a="reset">Ricomincia</button></p></header>
+<p class="note">Anteprima con clienti inventati. Non parte nessun messaggio. <button data-a="reset">Ricomincia</button></p><button id="bell" data-a="bell"></button></header>
 <div id="toast" role="status" hidden></div>
 <main id="m"></main>
 <nav aria-label="Sezioni"><button data-a="go" data-v="richieste" id="n1"></button><button data-a="go" data-v="calendario" id="n2">Calendario</button></nav>
@@ -128,6 +131,7 @@ function seed(){
  {id:'pietro',name:'Pietro C.',idea:'Volto con il passamontagna',zone:'Avambraccio esterno, destro',size:'20 × 12 cm',style:'Realistico',cover:'No',ago:'Il mese scorso',refs:['passamontagna'],pref:[W[3]],tot:1,dep:'pay',left:20,st:'ok',msg:'Trama della lana ben visibile.'},
  {id:'elena',name:'Elena V.',idea:'Scritta lunga sul collo',zone:'Collo, lato sinistro',size:'14 × 1 cm',style:'Fineline',cover:'No',ago:'Una settimana fa',refs:[],pref:[],tot:1,st:'no',why:'Zona o misura non adatta',msg:'Vorrei una frase intera in caratteri molto piccoli.'}],
  ses:[{id:1,r:'antonio',d:W[1],t:10,h:7,n:2},{id:2,r:'sara',d:W[3],t:10,h:4,n:1},{id:3,r:'pietro',d:W[6],t:15,h:4,n:1},{id:4,r:'antonio',d:W[10],t:10,h:7,n:3},{id:5,r:'sara',d:W[12],t:15,h:4,n:2}],nid:9};
+ S.nt=[{r:'sara',t:'Bonifico segnalato',b:'Sara L. dice di averlo inviato. Controlla il conto.',w:'Ieri',u:1},{r:'antonio',t:'Anticipo pagato',b:'Antonio R., seduta confermata.',w:'Il mese scorso',u:0}];
   const n=new Date();if(new Date(n.getFullYear(),n.getMonth()+1,0).getDate()-n.getDate()<8)n.setMonth(n.getMonth()+1,1);
  ui={f:'new',mon:iso(n).slice(0,7)};ui.sel=(S.ses.find(s=>s.d.startsWith(ui.mon))||S.ses[0]).d}
 
@@ -162,6 +166,7 @@ function vReq(r){const s=of(r.id);
  <div class="act"><button class="b" data-a="open" data-v="prop" data-r="${r.id}">Cambia date</button><button class="b" data-a="open" data-v="no" data-r="${r.id}">Rifiuta</button></div>
  <div class="demo"><p>Solo per l’anteprima: simula la scelta di ${first(r)}.</p><div class="ch">${r.prop.map(d=>`<button data-a="pick" data-v="${d}" data-r="${r.id}">${cap(sht(d))}</button>`).join('')}<button data-a="other" data-r="${r.id}">Chiede altre date</button></div></div>`:''}
  ${r.st==='ok'?`<h3>${owe(r)&&s.length?'Data riservata, in attesa '+(r.dep==='bon'?'del bonifico':'dell’anticipo'):'Sedute'}</h3><ul class="days">${s.map(x=>`<li>${cap(lng(x.d))}<span class="dim">${hr(x.t)}–${hr(x.t+x.h)}, ${x.n} di ${r.tot}</span></li>`).join('')||'<li class="dim">Nessuna data fissata</li>'}${r.dep?`<li><span class="${owe(r)?'st bad':'st'}">Anticipo: ${DEP[r.dep][0].toLowerCase()+DEP[r.dep].slice(1)}</span><span class="dim">${owe(r)?left(r):'Importo: lo decidi tu'}</span></li>`:''}</ul>${owe(r)?`<p class="dim" style="font-size:14px;margin-top:6px">${r.dep==='bon'?'Controlla se è arrivato: la data non scade.':'Se il tempo finisce, la data si libera da sola.'}</p>`:''}
+ ${mailA(r)?`<button class="ml" data-a="open" data-v="mail" data-r="${r.id}"><span class="cut">Email per te: ${r.dep==='bon'?'bonifico segnalato':'anticipo pagato'}</span><span class="dim">Leggi ›</span></button>`:''}
  ${r.dep==='pay'?`<div class="demo"><p>Solo per l’anteprima: simula il pagamento di ${first(r)} o il tempo che passa.</p><div class="ch"><button data-a="paid" data-v="pp" data-r="${r.id}">PayPal</button><button data-a="paid" data-v="bon" data-r="${r.id}">Bonifico</button><button data-a="paid" data-v="cc" data-r="${r.id}">Carta</button><button data-a="pass" data-r="${r.id}">Passano ${Math.min(24,r.left)} ore</button></div></div>`:''}
  <div class="act">${s.length?`<button class="b" data-a="see" data-v="${s[0].d}">Vedi in calendario</button>`:''}${r.dep==='pay'?`<button class="b" data-a="more" data-r="${r.id}">Dai altre 24 ore</button>`:''}${r.dep==='bon'?`<button class="b p" data-a="paid" data-v="ar" data-r="${r.id}">Bonifico arrivato</button>`:''}${s.length&&(owe(r)||nextN(r)>r.tot)?'':`<button class="b p" data-a="open" data-v="next" data-r="${r.id}">Fissa la seduta ${nextN(r)}</button>`}</div>`:''}
  ${r.st==='exp'?`<h3>Data liberata</h3><ul class="days"><li>${cap(lng(r.was.d))}<span class="dim">${clash(r.was.d,r.was.t,r.was.h)?'Ora è occupata':'Di nuovo libera'}</span></li></ul><p class="dim" style="font-size:14px;margin-top:6px">${first(r)} non ha pagato l’anticipo in tempo.</p><div class="act a3"><button class="b p" data-a="open" data-v="yes" data-r="${r.id}">Riproponi</button><button class="b" data-a="open" data-v="prop" data-r="${r.id}">Altre date</button><button class="b" data-a="open" data-v="no" data-r="${r.id}">Rifiuta</button></div>`:''}
@@ -173,6 +178,7 @@ owes=r=>r.dep==='bon'?'Bonifico segnalato':'Da pagare, restano '+r.left+' ore',
 sees=r=>r.st==='ok'?owe(r)?r.dep==='bon'?'Bonifico in arrivo':'Anticipo da pagare, '+r.left+' ore':of(r.id).length?'Confermato':'Anticipo pagato, data da fissare':{new:'Richiesta inviata',wait:'Scegli la data',exp:'Tempo scaduto',no:'Rifiutata'}[r.st];
 const marco=()=>{const p=S.req.find(r=>r.id==='giulia').pref;return{id:'marco',name:'Marco V.',from:'giulia',idea:'Volto che ride, con il dito sulle labbra',zone:'Avambraccio sinistro',size:'20 cm',style:'Realistico',cover:'No',ago:'Adesso',refs:['clown'],pref:[p[1]],ps:['mattina'],tot:2,st:'new',msg:'Mi ha mandato Giulia. Mi piace questo volto che hai fatto, lo vorrei simile.'}};
 const DEP={pay:'Da pagare',pp:'Pagato con PayPal',cc:'Pagato con carta di credito',bon:'Bonifico segnalato',ar:'Bonifico arrivato'},owe=r=>r.st==='ok'&&['pay','bon'].includes(r.dep);
+const mailA=r=>!of(r.id).length?null:r.dep==='bon'?[first(r)+' ha segnalato un bonifico',`${r.name} dice di aver inviato il bonifico per ${when(r)}.\n\nControlla il conto. Quando arriva, tocca “Bonifico arrivato” nella richiesta: solo allora la seduta è confermata.`]:['pp','cc'].includes(r.dep)?['Anticipo pagato, '+first(r)+' è in calendario',`${r.name} ha pagato l’anticipo ${r.dep==='pp'?'con PayPal':'con carta di credito'}.\n\nSeduta confermata: ${when(r)}.\n${r.idea}, ${r.zone.toLowerCase()}, ${r.size}.\n\nNon devi fare nulla: la richiesta è già tra le confermate.`]:null;
 const slot=(r,d)=>r.ps?.[r.pref.indexOf(d)]==='pomeriggio'?15:10;
 const nextN=r=>Math.max(0,...of(r.id).map(s=>s.n))+1;
 
@@ -203,10 +209,12 @@ function sheet(){if(!F)return;const D=$('dlg'),y=D.scrollTop,r=R(F.r),ae=documen
  const chips=(a,L,v)=>`<div class="ch">${L.map(([k,n,x])=>`<button data-a="${a}" data-v="${k}" aria-pressed="${k===v}" ${x?'disabled':''}>${n}</button>`).join('')}</div>`,
  msg=()=>`<label class="lab" for="msg">Messaggio per ${first(r)}</label><textarea id="msg">${esc(F.msg??auto())}</textarea>`,
  go=(t,x,v)=>`<div class="go"><button class="b p" data-a="ok" ${x?'disabled':''}>${t}</button><small class="dim">${v?first(r)+' vedrà: '+v+'<br>Avviso automatico via email e WhatsApp (simulato)':'Facoltativo. Qui WhatsApp è simulato'}</small></div>`;
- if(F.k==='ses'){const s=S.ses.find(x=>x.id===F.s);
+ if(F.k==='bell')h=`<div class="top"><h2 id="dt">Notifiche</h2><button class="x" data-a="close" aria-label="Chiudi">×</button></div><div style="padding-bottom:18px">${(S.nt||[]).map((x,i)=>`<button class="nl${x.u?' u':''}" data-a="nt" data-v="${i}"><b>${x.t}</b><br><span class="dim" style="font-size:14px">${x.b} ${x.w}</span></button>`).join('')||'<p class="dim">Nessuna notifica.</p>'}</div>`;
+ else if(F.k==='ses'){const s=S.ses.find(x=>x.id===F.s);
   h=head(cap(lng(s.d)))+`<dl class="facts"><div><dt>Orario</dt><dd>${hr(s.t)}–${hr(s.t+s.h)}</dd></div><div><dt>Seduta</dt><dd>${s.n} di ${r.tot}</dd></div><div><dt>Zona</dt><dd>${r.zone}</dd></div><div><dt>Misura</dt><dd>${r.size}</dd></div><div class="w"><dt>Anticipo</dt><dd>${owe(r)?owes(r):DEP[r.dep]||''}</dd></div></dl>
   <div class="act" style="position:static;background:none"><button class="b" data-a="go" data-v="richiesta-${r.id}">Apri la richiesta</button><button class="b" data-a="open" data-v="wa" data-s="${s.id}">WhatsApp</button><button class="b" data-a="open" data-v="move" data-s="${s.id}">Sposta</button><button class="b" data-a="open" data-v="del" data-s="${s.id}">Annulla seduta</button></div>`}
  else if(F.k==='pic')h=head('Foto di riferimento')+`<div class="pics" tabindex="0" style="margin-bottom:16px">${r.refs.map((f,i)=>pic(f,'Foto di riferimento '+(i+1)+' di '+r.refs.length)).join('')}</div>`;
+ else if(F.k==='mail'){const m=mailA(r);h=head(m[0])+`<p class="dim" style="margin-top:10px;font-size:14px">Email automatica per Alan (simulata)</p><p style="margin:8px 0 20px;white-space:pre-line">${esc(m[1])}</p>`}
  else if(F.k==='wa'){const L=Object.entries(TX).filter(([k])=>k==='wa'||(k==='rim'?owe(r)&&r.dep==='pay':r.st==='ok'&&!owe(r)&&of(r.id).length));h=head('Scrivi su WhatsApp')+(L.length>1?'<p class="lab">Testo</p>'+chips('why',L,F.why):'')+msg()+go('Apri WhatsApp')}
  else if(F.k==='del'){const x=S.ses.find(q=>q.id===F.s);h=head('Annulla la seduta')+`<p style="margin-top:12px">${cap(lng(x.d))}, ${hr(x.t)}–${hr(x.t+x.h)}. Il giorno torna libero.</p>`+go('Annulla la seduta',0,owe(r)?'Richiesta inviata':of(r.id).length>1?'Confermato, con le altre date':'Anticipo pagato, data da fissare')}
  else if(F.k==='no')h=head('Rifiuta la richiesta')+'<p class="lab">Motivo, lo vedi solo tu</p>'+chips('why',['Non è il mio stile','Agenda piena','Zona o misura non adatta','Altro motivo'].map(x=>[x,x]),F.why)+go('Rifiuta',0,'Rifiutata');
@@ -235,7 +243,9 @@ const save=()=>prev=JSON.stringify(S);
 function done(t){close();draw();toast(t);scrollTo(0,0)}
 function book(r,d,t,h){S.ses.push({id:S.nid++,r:r.id,d,t,h,n:nextN(r)});r.st='ok';if(!r.dep){r.dep='pay';r.left=48}delete r.was;ui.mon=d.slice(0,7);ui.sel=d}
 
-function draw(){const h=location.hash.slice(1),r=h.startsWith('richiesta-')&&R(h.slice(10)),c=h==='calendario',n=S.req.filter(r=>['new','exp'].includes(r.st)).length;
+const news=(r,t,b)=>(S.nt??=[]).unshift({r:r.id,t,b,w:'Adesso',u:1}),
+bell=()=>{const n=(S.nt||[]).filter(x=>x.u).length;$('bell').innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 16V10.5a6 6 0 0 1 12 0V16l1.5 2h-15zM10 21h4"/></svg>'+(n?`<i>${n}</i>`:'');$('bell').setAttribute('aria-label',n?`Notifiche, ${n} da leggere`:'Notifiche')};
+function draw(){bell();const h=location.hash.slice(1),r=h.startsWith('richiesta-')&&R(h.slice(10)),c=h==='calendario',n=S.req.filter(r=>['new','exp'].includes(r.st)).length;
  $('m').innerHTML=c?vCal():r?vReq(r):vList();
  $('n1').innerHTML='Richieste'+(n?` <i>${n}</i>`:'');$('n1').toggleAttribute('aria-current',!c);$('n2').toggleAttribute('aria-current',c)}
 const A={
@@ -256,7 +266,12 @@ const A={
   else if(k==='move'){Object.assign(S.ses.find(x=>x.id===F.s),{d:d[0],t,h});ui.sel=d[0];ui.mon=d[0].slice(0,7);done('Seduta spostata a '+sht(d[0])+'.')}
   else{if(k==='yes')r.tot=F.tot;book(r,d[0],t,h);done(owe(r)?'Data riservata, '+sht(d[0])+'. Manca l’anticipo.':'Seduta fissata per '+sht(d[0])+'.')}},
  pick(v,e){const r=R(e.r),c=clash(v,r.pt,r.ph);if(c){prev=JSON.stringify(S);return toast('Quel giorno ora è occupato da '+R(c.r).name+'. Cambia date.')}save();book(r,v,r.pt,r.ph);delete r.prop;done(first(r)+' ha scelto '+sht(v)+'. Manca l’anticipo.')},
- paid(v,e){save();const r=R(e.r);r.dep=v;const m=r.id==='giulia'&&v!=='bon'&&!R('marco');if(m)S.req.unshift(marco());done((v==='bon'?first(r)+' ha segnalato il bonifico.':'Anticipo ricevuto, seduta di '+first(r)+' confermata.')+(m?' Nuova richiesta da Marco, invitato da Giulia.':''))},
+ paid(v,e){save();const r=R(e.r);r.dep=v;const m=r.id==='giulia'&&v!=='bon'&&!R('marco');if(m){S.req.unshift(marco());news(R('marco'),'Nuova richiesta','Marco V., invitato da Giulia.')}
+  if(v==='ar')return done('Bonifico arrivato, seduta di '+first(r)+' confermata.'+(m?' Nuova richiesta da Marco.':''));
+  const x=sht(of(r.id)[0].d);v==='bon'?news(r,'Bonifico segnalato',r.name+' dice di averlo inviato. Controlla il conto.'):news(r,'Anticipo pagato',r.name+', '+x+'. Seduta confermata.');
+  const N=S.nt[0];ui.f=v==='bon'?'owe':'ok';toast('',1);$('toast').innerHTML=`<button class="nf" data-a="nt" data-v="0"><i aria-hidden="true">38</i><span><b>${N.t}</b>${N.b}</span></button><button data-a="undo">Annulla</button>`;location.hash='richieste'},
+ bell(){F={k:'bell'};$('dlg').scrollTop=0;sheet();S.nt?.forEach(x=>x.u=0);bell()},
+ nt(v){const x=S.nt[v];if(!x)return;x.u=0;$('toast').hidden=true;A.go('richiesta-'+x.r);bell()},
  other(v,e){save();const r=R(e.r),L=[],d=day(r.prop.at(-1));while(L.length<2){d.setDate(d.getDate()+1);const x=iso(d);if(!shut(x)&&!on(x).length)L.push(x)}r.pref=L;delete r.ps;delete r.prop;r.st='new';r.ago='Adesso, chiede altre date';done(first(r)+' chiede altre date. La richiesta torna tra le nuove.')},
  more(v,e){save();const r=R(e.r);r.left+=24;done('Restano '+r.left+' ore per '+first(r)+'.')},
  pass(v,e){save();const r=R(e.r),k=Math.min(24,r.left);r.left-=k;
